@@ -12,7 +12,7 @@ p{margin:0}
 h1{font-size:clamp(32px,4vw,56px);line-height:1.05;margin:8px 0 6px;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
 .sub{color:var(--mute)}
 .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){html:not(.fit) .grid{grid-template-columns:minmax(0,1fr)}}
 .yards{display:grid;gap:8px}
 .row{display:grid;grid-template-columns:minmax(0,1.2fr) 110px minmax(0,1.1fr) 120px 40px;gap:10px;align-items:center}
 .row.head{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:0 4px}
@@ -31,7 +31,7 @@ button.add{justify-self:start;background:var(--blue2);color:var(--blue);font-wei
 .tot{display:grid;grid-template-columns:minmax(0,1.2fr) 110px minmax(0,1.1fr) 120px 40px;gap:10px;padding:12px 8px 0 14px;border-top:3px solid var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .tot .c{text-align:center}.tot .r{text-align:right}
 .warn{color:var(--pink);font-size:14px;font-weight:600}
-@media(max-width:620px){.row{grid-template-columns:minmax(0,1fr) 84px 40px}.row .pk{grid-column:1/3}.row .tm{grid-column:3/4;grid-row:2}.row.head,.tot{display:none}}
+@media(max-width:620px){html:not(.fit) .row{grid-template-columns:minmax(0,1fr) 84px 40px}html:not(.fit) .row .pk{grid-column:1/3}html:not(.fit) .row .tm{grid-column:3/4;grid-row:2}html:not(.fit) .row.head,html:not(.fit) .tot{display:none}}
 .hero{background:var(--hero);color:#fff;border-radius:22px;padding:clamp(22px,3vw,40px);border-top:8px solid var(--blue);display:grid;gap:22px}
 .hero .k{font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .vs{display:flex;flex-wrap:wrap;gap:12px 44px;align-items:flex-end}
@@ -45,13 +45,13 @@ button.add{justify-self:start;background:var(--blue2);color:var(--blue);font-wei
 .save{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;border-top:1px solid #2c2d3a;padding-top:20px}
 .save .v{font-size:clamp(30px,3vw,46px);font-weight:700;color:#ff4d9a;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tiers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-@media(max-width:620px){.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){html:not(.fit) .tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tier{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mute)}
 .tier b{display:block;font-size:24px;color:var(--ink);font-weight:700}
 .tier.on{background:var(--blue);color:#dce7ff}.tier.on b{color:#fff}
 .live{display:none;align-items:center;gap:10px;background:var(--blue);color:#fff;font-weight:700;font-size:20px;border-radius:99px;padding:14px 26px;white-space:nowrap}
 .slide .live{display:inline-flex}.slide body{padding:64px 96px 40px}.slide .big{font-size:88px}.slide header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
-.embed header{display:none}.embed body{padding:24px 28px}.embed .wrap{max-width:none}
+.fit,.fit body{overflow:hidden}.fit body{width:1360px}.embed header{display:none}.embed body{padding:24px 28px}.embed .wrap{max-width:none}
 .foot{font-size:14px;color:var(--mute);max-width:110ch}
 </style>
 <div class="wrap">
@@ -88,6 +88,10 @@ button.add{justify-self:start;background:var(--blue2);color:var(--blue);font-wei
 <script>{
 if(location.hash==="#slide")document.documentElement.classList.add("slide");
 if(location.hash==="#embed")document.documentElement.classList.add("embed");
+if(location.hash==="#fit"){document.documentElement.classList.add("embed","fit");
+const fit=()=>{const b=document.body;b.style.zoom="1";const z=Math.min(innerWidth/b.offsetWidth,innerHeight/b.scrollHeight);b.style.zoom=String(Math.min(z,1.4));};
+let t;const q=()=>{clearTimeout(t);t=setTimeout(fit,30)};addEventListener("resize",q);addEventListener("load",q);
+document.addEventListener("DOMContentLoaded",()=>{q();new MutationObserver(q).observe(document.body,{childList:true,subtree:true});});}
 const LIM=[10,15,25,35,50,75,100,125,150];
 const PK=["Lite","Standard","Enhanced","Premium","Ultimate"];
 const RC={Lite:[1389,1809,2629,3309,3929,5049,6069,6959,7639],Standard:[2039,2819,4189,5099,6119,7599,8729,10089,10999],Enhanced:[2489,3449,5319,6579,8159,10009,11449,12929,14059],Premium:[3629,4999,7639,9659,12579,15949,18989,21909,24719],Ultimate:[4849,6829,10359,13119,16979,22049,26569,30759,34729]};

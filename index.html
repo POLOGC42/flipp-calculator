@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en-NZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"></head><body style="margin:0">
+<title>Flipp Motors Calculator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0b0b12;--mute:#5f6170;--line:#e4e6ee;--card:#f3f4f8;--blue:#0066ff;--blue2:#eaf2ff;--pink:#ec1174;--hero:#0b0b12}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 "DM Sans",Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:clamp(20px,4vw,56px)}
+.wrap{max-width:1680px;margin:0 auto;display:grid;gap:28px}
+p{margin:0}
+.label{font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+h1{font-size:clamp(32px,4vw,56px);line-height:1.05;margin:8px 0 6px;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.yards{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1.2fr) 110px minmax(0,1.1fr) 120px 40px;gap:10px;align-items:center}
+.row.head{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:0 4px}
+.yard{background:var(--card);border-radius:14px;padding:8px 8px 8px 14px}
+.yard .tm{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.yard .band{display:block;font-size:12px;color:var(--mute);font-weight:500}
+input,select{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;min-height:44px}
+input.name{background:transparent;border-color:transparent;font-weight:600;padding-left:0}
+input.name:focus{background:#fff;border-color:var(--line);padding-left:10px}
+input[type=number]{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:var(--mute);min-height:40px;border-radius:10px}
+button.x{font-size:22px}
+button.x:hover{color:var(--pink)}
+button.add{justify-self:start;background:var(--blue2);color:var(--blue);font-weight:700;padding:0 18px;min-height:46px}
+.tot{display:grid;grid-template-columns:minmax(0,1.2fr) 110px minmax(0,1.1fr) 120px 40px;gap:10px;padding:12px 8px 0 14px;border-top:3px solid var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.tot .c{text-align:center}.tot .r{text-align:right}
+.warn{color:var(--pink);font-size:14px;font-weight:600}
+@media(max-width:620px){.row{grid-template-columns:minmax(0,1fr) 84px 40px}.row .pk{grid-column:1/3}.row .tm{grid-column:3/4;grid-row:2}.row.head,.tot{display:none}}
+.hero{background:var(--hero);color:#fff;border-radius:22px;padding:clamp(22px,3vw,40px);border-top:8px solid var(--blue);display:grid;gap:22px}
+.hero .k{font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.vs{display:flex;flex-wrap:wrap;gap:12px 44px;align-items:flex-end}
+.big{font-size:clamp(48px,6vw,96px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mid{font-size:clamp(32px,3.4vw,52px);font-weight:600;line-height:1;color:#c7c8d2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{color:#a9abb8;font-size:16px;margin-top:6px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center;font-size:15px;color:#c7c8d2}
+.track{height:18px;background:#22232e;border-radius:9px;overflow:hidden}.fill{height:100%;border-radius:9px;transition:width .35s}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+.save{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;border-top:1px solid #2c2d3a;padding-top:20px}
+.save .v{font-size:clamp(30px,3vw,46px);font-weight:700;color:#ff4d9a;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tiers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media(max-width:620px){.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tier{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mute)}
+.tier b{display:block;font-size:24px;color:var(--ink);font-weight:700}
+.tier.on{background:var(--blue);color:#dce7ff}.tier.on b{color:#fff}
+.live{display:none;align-items:center;gap:10px;background:var(--blue);color:#fff;font-weight:700;font-size:20px;border-radius:99px;padding:14px 26px;white-space:nowrap}
+.slide .live{display:inline-flex}.slide body{padding:64px 96px 40px}.slide .big{font-size:88px}.slide header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.embed header{display:none}.embed body{padding:24px 28px}.embed .wrap{max-width:none}
+.foot{font-size:14px;color:var(--mute);max-width:110ch}
+</style>
+<div class="wrap">
+  <header><div>
+    <p class="label">Calculator · Motors</p>
+    <h1>Your yards, your price</h1>
+    <p class="sub">Trade Me bills every yard on its own. Flipp adds your yards together. Put in the cars at each yard and its Trade Me package. Prices excl GST, Trade Me rate card 1 Oct 2026.</p>
+  </div><span class="live">Open the live calculator →</span></header>
+  <div class="grid">
+    <section class="yards" aria-label="Your yards">
+      <div class="row head"><span>Yard</span><span style="text-align:center">Cars</span><span>Trade Me package</span><span style="text-align:right">Trade Me / mo</span><span></span></div>
+      <div id="list" class="yards"></div>
+      <div class="tot"><span>Total</span><span class="c" id="tCars"></span><span></span><span class="r" id="tTM"></span><span></span></div>
+      <button class="add" id="add" type="button">+ Add a yard</button>
+      <p class="warn" id="warn"></p>
+    </section>
+    <section class="hero" aria-live="polite">
+      <p class="k">Per month, excl GST</p>
+      <div class="vs">
+        <div><p class="big" id="fl"></p><p class="s" id="flNote"></p></div>
+        <div><p class="mid" id="tm"></p><p class="s">Trade Me, all yards</p></div>
+      </div>
+      <div class="bars">
+        <div class="bar"><span>Trade Me</span><div class="track"><div class="fill" id="bTM" style="background:var(--pink)"></div></div></div>
+        <div class="bar"><span>Flipp</span><div class="track"><div class="fill" id="bFL" style="background:var(--blue)"></div></div></div>
+      </div>
+      <div class="save">
+        <div><p class="s" style="margin:0 0 6px">You save a month</p><p class="v" id="sm"></p></div>
+        <div><p class="s" style="margin:0 0 6px">You save a year</p><p class="v" id="sy"></p></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>{
+if(location.hash==="#slide")document.documentElement.classList.add("slide");
+if(location.hash==="#embed")document.documentElement.classList.add("embed");
+const LIM=[10,15,25,35,50,75,100,125,150];
+const PK=["Lite","Standard","Enhanced","Premium","Ultimate"];
+const RC={Lite:[1389,1809,2629,3309,3929,5049,6069,6959,7639],Standard:[2039,2819,4189,5099,6119,7599,8729,10089,10999],Enhanced:[2489,3449,5319,6579,8159,10009,11449,12929,14059],Premium:[3629,4999,7639,9659,12579,15949,18989,21909,24719],Ultimate:[4849,6829,10359,13119,16979,22049,26569,30759,34729]};
+const TIERS=[{min:10,max:24,r:70},{min:25,max:50,r:60},{min:51,max:100,r:50},{min:101,max:150,r:40},{min:151,max:200,r:35},{min:201,max:1e9,r:30}];
+const DEF=()=>[30,100,70,50,50].map((c,i)=>({n:"Yard "+(i+1),c,p:"Lite"}));
+const KEY="flipp-motors-yards-v3";
+let Y;try{Y=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!Array.isArray(Y)||!Y.length)Y=DEF();
+const $=id=>document.getElementById(id);
+const money=n=>"$"+Math.round(n).toLocaleString("en-NZ");
+const tmCost=y=>{const c=Math.round(+y.c||0);if(c<=0)return null;const i=LIM.findIndex(l=>c<=l);const k=i<0?LIM.length-1:i;return{cost:RC[y.p][k],lim:LIM[k],over:i<0}};
+function build(){
+  const L=$("list");L.textContent="";
+  Y.forEach((y,i)=>{
+    const d=document.createElement("div");d.className="row yard";
+    d.innerHTML=`<input class="name" aria-label="Yard name"><input type="number" min="0" max="150" step="1" aria-label="Cars"><select class="pk" aria-label="Trade Me package">${PK.map(p=>`<option>${p}</option>`).join("")}</select><span class="tm"></span><button class="x" type="button" aria-label="Remove yard">×</button>`;
+    const [n,c,s]=d.querySelectorAll("input,select");n.value=y.n;c.value=y.c;s.value=y.p;
+    n.oninput=()=>{y.n=n.value;save()};c.oninput=()=>{y.c=c.value;render()};s.onchange=()=>{y.p=s.value;render()};
+    d.querySelector(".x").onclick=()=>{Y.splice(i,1);if(!Y.length)Y.push({n:"Yard 1",c:"",p:"Lite"});build()};
+    L.appendChild(d)});
+  render()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}
+function render(){
+  let cars=0,tm=0,over=[];
+  [...$("list").children].forEach((d,i)=>{const y=Y[i],r=tmCost(y),el=d.querySelector(".tm");
+    if(r){cars+=Math.round(+y.c);tm+=r.cost;el.innerHTML=`${money(r.cost)}<span class="band">${r.over?"over 150":"up to "+r.lim+" cars"}</span>`;if(r.over)over.push(y.n)}else el.textContent="";});
+  const t=TIERS.find(t=>cars>=t.min&&cars<=t.max),fl=t?cars*t.r:0;
+  $("tCars").textContent=cars;$("tTM").textContent=money(tm);
+  $("fl").textContent=t?money(fl):"$0";$("flNote").textContent=t?`Flipp: ${cars} cars × $${t.r}`:"Under 10 cars lists as a private seller";
+  $("tm").textContent=money(tm);
+  const mx=Math.max(tm,fl,1);$("bTM").style.width=tm/mx*100+"%";$("bFL").style.width=fl/mx*100+"%";
+  const sv=tm-fl;$("sm").textContent=sv>0?money(sv):"$0";$("sy").textContent=sv>0?money(sv*12):"$0";
+  
+  $("warn").textContent=over.length?`${over.join(", ")}: over 150 cars. Trade Me's card stops at 150 a yard, so this is priced at the 150 limit and will be low.`:"";
+  save()}
+$("add").onclick=()=>{Y.push({n:"Yard "+(Y.length+1),c:"",p:"Lite"});build();const ins=$("list").querySelectorAll('input[type=number]');ins[ins.length-1].focus()};
+build();
+}</script>
+</body></html>

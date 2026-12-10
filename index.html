@@ -51,7 +51,8 @@ button.add{justify-self:start;background:var(--blue2);color:var(--blue);font-wei
 .tier.on{background:var(--blue);color:#dce7ff}.tier.on b{color:#fff}
 .live{display:none;align-items:center;gap:10px;background:var(--blue);color:#fff;font-weight:700;font-size:20px;border-radius:99px;padding:14px 26px;white-space:nowrap}
 .slide .live{display:inline-flex}.slide body{padding:64px 96px 40px}.slide .big{font-size:88px}.slide header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
-.fit,.fit body{overflow:hidden}.fit body{width:1360px}.embed header{display:none}.embed body{padding:24px 28px}.embed .wrap{max-width:none}
+.embed header{display:none}.embed body{padding:24px 28px}.embed .wrap{max-width:none}
+html.fit,html.fit body{overflow:hidden}html.fit body{width:1440px;padding:56px 96px 24px;box-sizing:border-box;margin:0}html.fit header{display:block;margin-bottom:30px}html.fit .sub,html.fit .live{display:none}html.fit h1{font-size:60px}html.fit .label{font-size:17px}
 .foot{font-size:14px;color:var(--mute);max-width:110ch}
 </style>
 <div class="wrap">
@@ -89,7 +90,7 @@ button.add{justify-self:start;background:var(--blue2);color:var(--blue);font-wei
 if(location.hash==="#slide")document.documentElement.classList.add("slide");
 if(location.hash==="#embed")document.documentElement.classList.add("embed");
 if(location.hash==="#fit"){document.documentElement.classList.add("embed","fit");
-const fit=()=>{const b=document.body;b.style.zoom="1";const z=Math.min(innerWidth/b.offsetWidth,innerHeight/b.scrollHeight);b.style.zoom=String(Math.min(z,1.4));};
+const fit=()=>{const b=document.body;b.style.zoom="1";const z=Math.min(innerWidth/b.offsetWidth,innerHeight/b.scrollHeight);b.style.zoom=String(z);b.style.marginLeft=Math.max(0,(innerWidth/z-b.offsetWidth)/2)+"px";};
 let t;const q=()=>{clearTimeout(t);t=setTimeout(fit,30)};addEventListener("resize",q);addEventListener("load",q);
 document.addEventListener("DOMContentLoaded",()=>{q();new MutationObserver(q).observe(document.body,{childList:true,subtree:true});});}
 const LIM=[10,15,25,35,50,75,100,125,150];

@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#0b0b12;--mute:#5f6170;--line:#e4e6ee;--card:#f3f4f8;--blue:#0066ff;--blue2:#eaf2ff;--pink:#ec1174;--red:#ef2b2d;--hero:#0b0b12}
+:root{color-scheme:light;--bg:#fff;--ink:#0b0b12;--mute:#5f6170;--line:#e4e6ee;--card:#f3f4f8;--blue:#0066ff;--blue2:#eaf2ff;--pink:#ec1174;--red:#ec1174;--hero:#0b0b12}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.45 "DM Sans",Arial,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:clamp(20px,4vw,56px)}
 .wrap{max-width:1680px;margin:0 auto;display:grid;gap:28px}
@@ -34,7 +34,7 @@ button.add{justify-self:start;background:var(--blue2);color:var(--blue);font-wei
 @media(max-width:620px){html:not(.fit) .row{grid-template-columns:minmax(0,1fr) 84px 40px}html:not(.fit) .row .pk{grid-column:1/3}html:not(.fit) .row .tm{grid-column:3/4;grid-row:2}html:not(.fit) .row.head,html:not(.fit) .tot{display:none}}
 .hero{background:var(--hero);color:#fff;border-radius:24px;padding:clamp(24px,3vw,40px);display:grid;gap:26px}
 .hero .k{font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#a9abb8}
-.pr{display:grid;gap:8px;align-content:start}.tag{justify-self:start;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:6px 12px;border-radius:99px}.fl .tag{background:var(--blue)}.tmr .tag{background:var(--red)}.tmr .mid{color:#ff6b6d}
+.pr{display:grid;gap:8px;align-content:start}.tag{justify-self:start;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:6px 12px;border-radius:99px}.fl .tag{background:var(--blue)}.tmr .tag{background:var(--red)}.tmr .mid{color:#ff4d9a}
 .vs{display:grid;gap:22px}.pr{grid-template-columns:auto 1fr;column-gap:16px;align-items:center}.pr .tag{grid-column:1/-1}.pr .s{grid-column:1/-1;margin-top:0}.tmr{padding-top:20px;border-top:1px solid #2c2d3a}
 .big{font-size:clamp(48px,6vw,96px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mid{font-size:clamp(32px,3.4vw,52px);font-weight:600;line-height:1;color:#c7c8d2;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -43,8 +43,8 @@ button.add{justify-self:start;background:var(--blue2);color:var(--blue);font-wei
 .bar{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center;font-size:15px;color:#c7c8d2}
 .track{height:18px;background:#22232e;border-radius:9px;overflow:hidden}.fill{height:100%;border-radius:9px;transition:width .35s}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
-.save{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;background:var(--blue);border-radius:16px;padding:20px 24px}.save .s{color:#dce7ff}
-.save .v{font-size:clamp(30px,3vw,46px);font-weight:700;color:#fff;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.save{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;border-top:1px solid #2c2d3a;padding-top:22px}
+.save .v{font-size:clamp(30px,3vw,46px);font-weight:700;color:#ff4d9a;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tiers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 @media(max-width:620px){html:not(.fit) .tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tier{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mute)}
@@ -71,10 +71,9 @@ html.fit,html.fit body{overflow:hidden}html.fit body{width:1440px;padding:56px 9
       <p class="warn" id="warn"></p>
     </section>
     <section class="hero" aria-live="polite">
-      <p class="k">Per month, excl GST</p>
       <div class="vs">
         <div class="pr fl"><span class="tag">Flipp</span><p class="big" id="fl"></p><p class="s" id="flNote"></p></div>
-        <div class="pr tmr"><span class="tag">Trade Me</span><p class="mid" id="tm"></p><p class="s">Billed per yard</p></div>
+        <div class="pr tmr"><span class="tag">Trade Me</span><p class="mid" id="tm"></p><p class="s">Per month, billed yard by yard</p></div>
       </div>
       <div class="bars">
         <div class="bar"><span>Trade Me</span><div class="track"><div class="fill" id="bTM" style="background:var(--red)"></div></div></div>
@@ -122,7 +121,7 @@ function render(){
     if(r){cars+=Math.round(+y.c);tm+=r.cost;el.innerHTML=`${money(r.cost)}<span class="band">${r.over?"over 150":"up to "+r.lim+" cars"}</span>`;if(r.over)over.push(y.n)}else el.textContent="";});
   const t=TIERS.find(t=>cars>=t.min&&cars<=t.max),fl=t?cars*t.r:0;
   $("tCars").textContent=cars;$("tTM").textContent=money(tm);
-  $("fl").textContent=t?money(fl):"$0";$("flNote").textContent=t?`${cars} cars × $${t.r} a car`:"Under 10 cars lists as a private seller";
+  $("fl").textContent=t?money(fl):"$0";$("flNote").textContent=t?`${cars} cars × $${t.r} a car, per month`:"Under 10 cars lists as a private seller";
   $("tm").textContent=money(tm);
   const mx=Math.max(tm,fl,1);$("bTM").style.width=tm/mx*100+"%";$("bFL").style.width=fl/mx*100+"%";
   const sv=tm-fl;$("sm").textContent=sv>0?money(sv):"$0";$("sy").textContent=sv>0?money(sv*12):"$0";

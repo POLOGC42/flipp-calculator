@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en-NZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Flipp Motors: your enquiries</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b12;--mute:#55555f;--card:#f3f3f5;--blue:#0066ff;--line:#d9dbe3}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff}
+body{font-family:"DM Sans",Arial,sans-serif;color:var(--ink)}
+.stage{width:1440px;height:810px;padding:48px 72px 40px;transform-origin:0 0;position:absolute;left:0;top:0}
+.label{font-size:20px;font-weight:700;letter-spacing:.3em;color:var(--blue);margin:0}
+h1{font-size:48px;font-weight:600;letter-spacing:-.01em;margin:12px 0 14px;line-height:1.08}
+.sub{font-size:22px;color:var(--mute);margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.carsbox{display:inline-flex;align-items:center;gap:10px;background:#eaf2ff;border-radius:14px;padding:6px 8px 6px 16px;color:var(--blue);font-weight:700}
+.carsbox input{font:inherit;font-size:26px;font-weight:700;color:var(--ink);width:120px;text-align:center;border:2px solid var(--blue);border-radius:10px;padding:4px 6px;background:#fff}
+.carsbox input:focus{outline:3px solid #9cc2ff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px}
+.c{background:var(--card);border-radius:24px;padding:28px 36px 26px}
+.c.on{background:var(--blue);color:#fff}
+.c h2{font-size:30px;font-weight:600;margin:0 0 20px}
+.k{font-size:21px;color:var(--mute);margin:0}
+.c.on .k{color:#dce7ff}
+.big{font-size:60px;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:2px 0 16px}
+.mid{font-size:34px;font-weight:600;margin:4px 0 16px}
+hr{border:0;border-top:2px solid var(--line);margin:0 0 16px}
+.c.on hr{border-color:rgba(255,255,255,.35)}
+.you{display:flex;align-items:baseline;gap:14px;margin-top:4px}
+.you b{font-size:80px;font-weight:700;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.c.on .you b{color:#fff}
+.you span{font-size:22px;color:var(--blue)}
+.c.on .you span{color:#fff}
+</style></head><body>
+<div class="stage" id="stage">
+  <p class="label">OUR GOAL</p>
+  <h1>65% of the total New Zealand marketplace for Motor listings</h1>
+  <p class="sub">That's 37,755 cars on Flipp. Here's the plan for month 1, and what it means for your
+    <label class="carsbox"><input id="cars" type="number" min="0" step="1" inputmode="numeric" aria-label="Your total cars"> cars</label></p>
+  <div class="cards" id="cards"></div>
+</div>
+<script>{
+const TOTAL=37755;
+const S=[{n:"Soft launch",v:500000,e:5550},{n:"On plan",v:1000000,e:11100,on:1},{n:"Strong launch",v:1500000,e:16650}];
+const f=n=>Math.round(n).toLocaleString("en-NZ");
+const KEY="flipp-enquiry-cars";
+const q=new URLSearchParams(location.search).get("cars");
+let cars=+(q||localStorage.getItem(KEY)||300);
+const inp=document.getElementById("cars");inp.value=cars;
+const C=document.getElementById("cards");
+C.innerHTML=S.map((s,i)=>`<div class="c${s.on?" on":""}"><h2>${s.n}</h2><p class="k">Visitors in month 1</p><p class="big">${f(s.v)}</p><hr><p class="k">Motors enquiries across NZ</p><p class="mid">${f(s.e)}</p><hr><p class="k" id="f${i}"></p><div class="you"><b id="y${i}"></b><span>enquiries a month</span></div></div>`).join("");
+function render(){const c=Math.max(0,Math.round(+inp.value||0));
+  S.forEach((s,i)=>{document.getElementById("f"+i).textContent=`For your ${f(c)} cars`;document.getElementById("y"+i).textContent=f(c/TOTAL*s.e)});
+  try{localStorage.setItem(KEY,c)}catch(e){}}
+inp.addEventListener("input",render);render();
+const st=document.getElementById("stage");
+function fit(){const z=Math.min(innerWidth/1440,innerHeight/810);st.style.transform=`scale(${z})`;st.style.left=Math.max(0,(innerWidth-1440*z)/2)+"px";st.style.top=Math.max(0,(innerHeight-810*z)/2)+"px"}
+addEventListener("resize",fit);fit();
+}</script>
+</body></html>

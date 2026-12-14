@@ -13,6 +13,7 @@ h1{font-size:48px;font-weight:600;letter-spacing:-.01em;margin:12px 0 14px;line-
 .carsbox{display:inline-flex;align-items:center;gap:10px;background:#eaf2ff;border-radius:14px;padding:6px 8px 6px 16px;color:var(--blue);font-weight:700}
 .carsbox input{font:inherit;font-size:26px;font-weight:700;color:var(--ink);width:120px;text-align:center;border:2px solid var(--blue);border-radius:10px;padding:4px 6px;background:#fff}
 .carsbox input:focus{outline:3px solid #9cc2ff}
+.share{font-size:22px;color:var(--mute)}.share b{color:var(--blue);font-weight:700}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px}
 .c{background:var(--card);border-radius:24px;padding:28px 36px 26px}
 .c.on{background:var(--blue);color:#fff}
@@ -32,8 +33,8 @@ hr{border:0;border-top:2px solid var(--line);margin:0 0 16px}
 <div class="stage" id="stage">
   <p class="label">OUR GOAL</p>
   <h1>65% of the total New Zealand marketplace for Motor listings</h1>
-  <p class="sub">That's 37,755 cars on Flipp. Here's the plan for month 1, and what it means for your
-    <label class="carsbox"><input id="cars" type="number" min="0" step="1" inputmode="numeric" aria-label="Your total cars"> cars</label></p>
+  <p class="sub">That's 37,755 cars on Flipp. Your
+    <label class="carsbox"><input id="cars" type="number" min="0" step="1" inputmode="numeric" aria-label="Your total cars"> cars</label><span class="share">are <b id="pct"></b> of them. Here's what that means in month 1.</span></p>
   <div class="cards" id="cards"></div>
 </div>
 <script>{
@@ -47,6 +48,7 @@ const inp=document.getElementById("cars");inp.value=cars;
 const C=document.getElementById("cards");
 C.innerHTML=S.map((s,i)=>`<div class="c${s.on?" on":""}"><h2>${s.n}</h2><p class="k">Visitors in month 1</p><p class="big">${f(s.v)}</p><hr><p class="k">Motors enquiries across NZ</p><p class="mid">${f(s.e)}</p><hr><p class="k" id="f${i}"></p><div class="you"><b id="y${i}"></b><span>enquiries a month</span></div></div>`).join("");
 function render(){const c=Math.max(0,Math.round(+inp.value||0));
+  const pc=c/TOTAL*100;document.getElementById("pct").textContent=(pc>0&&pc<0.1?pc.toFixed(2):pc.toFixed(1))+"%";
   S.forEach((s,i)=>{document.getElementById("f"+i).textContent=`For your ${f(c)} cars`;document.getElementById("y"+i).textContent=f(c/TOTAL*s.e)});
   try{localStorage.setItem(KEY,c)}catch(e){}}
 inp.addEventListener("input",render);render();

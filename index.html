@@ -106,14 +106,17 @@ if(!Array.isArray(Y)||!Y.length)Y=DEF();
 const $=id=>document.getElementById(id);
 const money=n=>"$"+Math.round(n).toLocaleString("en-NZ");
 const tmCost=y=>{const c=Math.round(+y.c||0);if(c<=0)return null;const i=LIM.findIndex(l=>c<=l);const k=i<0?LIM.length-1:i;return{cost:RC[y.p][k],lim:LIM[k],over:i<0}};
+const AUTO=/^\s*(yard\s*\d*)?\s*$/i;
+function renum(){Y.forEach((y,i)=>{if(AUTO.test(y.n||""))y.n="Yard "+(i+1)})}
 function build(){
+  renum();
   const L=$("list");L.textContent="";
   Y.forEach((y,i)=>{
     const d=document.createElement("div");d.className="row yard";
     d.innerHTML=`<input class="name" aria-label="Yard name"><input type="number" min="0" max="150" step="1" aria-label="Cars"><select class="pk" aria-label="${NM} package">${PK.map(p=>`<option>${p}</option>`).join("")}</select><span class="tm"></span><button class="x" type="button" aria-label="Remove yard">×</button>`;
     const [n,c,s]=d.querySelectorAll("input,select");n.value=y.n;c.value=y.c;s.value=y.p;
     n.oninput=()=>{y.n=n.value;save()};c.oninput=()=>{y.c=c.value;render()};s.onchange=()=>{y.p=s.value;render()};
-    d.querySelector(".x").onclick=()=>{Y.splice(i,1);if(!Y.length)Y.push({n:"Yard 1",c:"",p:"Lite"});build()};
+    d.querySelector(".x").onclick=()=>{Y.splice(i,1);if(!Y.length)Y.push({n:"",c:"",p:"Lite"});build()};
     L.appendChild(d)});
   render()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(Y))}catch(e){}}
@@ -130,7 +133,7 @@ function render(){
   
   $("warn").textContent=over.length?`${over.join(", ")}: over 150 cars. ${NM}'s card stops at 150 a yard, so this is priced at the 150 limit and will be low.`:"";
   save()}
-$("add").onclick=()=>{Y.push({n:"Yard "+(Y.length+1),c:"",p:"Lite"});build();const ins=$("list").querySelectorAll('input[type=number]');ins[ins.length-1].focus()};
+$("add").onclick=()=>{Y.push({n:"",c:"",p:"Lite"});build();const ins=$("list").querySelectorAll('input[type=number]');ins[ins.length-1].focus()};
 build();
 }</script>
 </body></html>

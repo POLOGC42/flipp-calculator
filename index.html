@@ -99,10 +99,11 @@ const LIM=[10,15,25,35,50,75,100,125,150];
 const PK=["Lite","Standard","Enhanced","Premium","Ultimate"];
 const RC={Lite:[1389,1809,2629,3309,3929,5049,6069,6959,7639],Standard:[2039,2819,4189,5099,6119,7599,8729,10089,10999],Enhanced:[2489,3449,5319,6579,8159,10009,11449,12929,14059],Premium:[3629,4999,7639,9659,12579,15949,18989,21909,24719],Ultimate:[4849,6829,10359,13119,16979,22049,26569,30759,34729]};
 const TIERS=[{min:10,max:24,r:70},{min:25,max:50,r:60},{min:51,max:100,r:50},{min:101,max:150,r:40},{min:151,max:200,r:35},{min:201,max:1e9,r:30}];
+const BLANK=(()=>{try{if(window.top===window){["flipp-enquiry-cars","flipp-tm-bill","flipp-tm-enq","flipp-cost-manual","flipp-motors-yards-v3"].forEach(k=>localStorage.removeItem(k));localStorage.setItem("flipp-blank","1")}return localStorage.getItem("flipp-blank")==="1"}catch(e){return false}})();
 const DEF=()=>[30,100,70,50,50].map((c,i)=>({n:"Yard "+(i+1),c,p:"Lite"}));
 const KEY="flipp-motors-yards-v3";
 let Y;try{Y=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!Array.isArray(Y)||!Y.length)Y=DEF();
+if(!Array.isArray(Y)||!Y.length)Y=BLANK?[{n:"",c:"",p:"Lite"}]:DEF();
 const $=id=>document.getElementById(id);
 const money=n=>"$"+Math.round(n).toLocaleString("en-NZ");
 const tmCost=y=>{const c=Math.round(+y.c||0);if(c<=0)return null;const i=LIM.findIndex(l=>c<=l);const k=i<0?LIM.length-1:i;return{cost:RC[y.p][k],lim:LIM[k],over:i<0}};
@@ -114,7 +115,7 @@ function build(){
   Y.forEach((y,i)=>{
     const d=document.createElement("div");d.className="row yard";
     d.innerHTML=`<input class="name" aria-label="Yard name"><input type="number" min="0" max="150" step="1" aria-label="Cars"><select class="pk" aria-label="${NM} package">${PK.map(p=>`<option>${p}</option>`).join("")}</select><span class="tm"></span><button class="x" type="button" aria-label="Remove yard">×</button>`;
-    const [n,c,s]=d.querySelectorAll("input,select");n.value=y.n;c.value=y.c;s.value=y.p;
+    const [n,c,s]=d.querySelectorAll("input,select");n.value=y.n;c.value=y.c;s.value=y.p;c.placeholder="0";
     n.oninput=()=>{y.n=n.value;save()};c.oninput=()=>{y.c=c.value;render()};s.onchange=()=>{y.p=s.value;render()};
     d.querySelector(".x").onclick=()=>{Y.splice(i,1);if(!Y.length)Y.push({n:"",c:"",p:"Lite"});build()};
     L.appendChild(d)});
@@ -126,7 +127,7 @@ function render(){
     if(r){cars+=Math.round(+y.c);tm+=r.cost;el.innerHTML=`${money(r.cost)}<span class="band">${r.over?"over 150":"up to "+r.lim+" cars"}</span>`;if(r.over)over.push(y.n)}else el.textContent="";});
   const t=TIERS.find(t=>cars>=t.min&&cars<=t.max),fl=t?cars*t.r:0;
   $("tCars").textContent=cars;$("tTM").textContent=money(tm);
-  $("fl").textContent=t?money(fl):"$0";$("flNote").textContent=t?`${cars} cars × $${t.r} a car, per month`:"Under 10 cars lists as a private seller";
+  $("fl").textContent=t?money(fl):"$0";$("flNote").textContent=t?`${cars} cars × $${t.r} a car, per month`:cars>0?"Under 10 cars lists as a private seller":"Put in your cars to see your price";
   $("tm").textContent=money(tm);
   const mx=Math.max(tm,fl,1);$("bTM").style.width=tm/mx*100+"%";$("bFL").style.width=fl/mx*100+"%";
   const sv=tm-fl;$("sm").textContent=sv>0?money(sv):"$0";$("sy").textContent=sv>0?money(sv*12):"$0";

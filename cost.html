@@ -59,6 +59,7 @@ input:focus{outline:3px solid #9cc2ff}
   </div>
 </div>
 <script>{
+const BLANK=(()=>{try{if(window.top===window){["flipp-enquiry-cars","flipp-tm-bill","flipp-tm-enq","flipp-cost-manual","flipp-motors-yards-v3"].forEach(k=>localStorage.removeItem(k));localStorage.setItem("flipp-blank","1")}return localStorage.getItem("flipp-blank")==="1"}catch(e){return false}})();
 const TOTAL=37755,SC=[5550,11100,16650],KEY="flipp-enquiry-cars",KB="flipp-tm-bill",KE="flipp-tm-enq";
 const TIERS=[{min:10,max:24,r:70},{min:25,max:50,r:60},{min:51,max:100,r:50},{min:101,max:150,r:40},{min:151,max:200,r:35},{min:201,max:1e9,r:30}];
 const P=new URLSearchParams(location.search);
@@ -70,22 +71,22 @@ const LIM=[10,15,25,35,50,75,100,125,150];
 const RC={Lite:[1389,1809,2629,3309,3929,5049,6069,6959,7639],Standard:[2039,2819,4189,5099,6119,7599,8729,10089,10999],Enhanced:[2489,3449,5319,6579,8159,10009,11449,12929,14059],Premium:[3629,4999,7639,9659,12579,15949,18989,21909,24719],Ultimate:[4849,6829,10359,13119,16979,22049,26569,30759,34729]};
 const KM="flipp-cost-manual",KY="flipp-motors-yards-v3";
 function yards(){let Y;try{Y=JSON.parse(localStorage.getItem(KY))}catch(e){}
-  if(!Array.isArray(Y)||!Y.length)Y=[30,100,70,50,50].map(c=>({c,p:"Lite"}));
+  if(!Array.isArray(Y)||!Y.length)Y=BLANK?[]:[30,100,70,50,50].map(c=>({c,p:"Lite"}));
   let cars=0,tm=0,n=0;Y.forEach(y=>{const c=Math.round(+y.c||0);if(c<=0||!RC[y.p])return;const i=LIM.findIndex(l=>c<=l),k=i<0?LIM.length-1:i;cars+=c;tm+=RC[y.p][k];n++});
   return{cars,tm,n}}
 let man=false;try{man=localStorage.getItem(KM)==="1"}catch(e){}
 const SRC=$("src");
 function setMode(){SRC.classList.toggle("man",man);
   if(man){SRC.textContent="Use the yards calculator";$("cTMs").textContent="Your bill last month"}
-  else{const y=yards();B.value=y.tm;C.value=y.cars;SRC.textContent=`From the yards calculator: ${y.n} yard${y.n===1?"":"s"}, ${f(y.cars)} cars`;$("cTMs").textContent="From your yards and packages"}}
+  else{const y=yards();B.value=y.tm||"";C.value=y.cars||"";SRC.textContent=`From the yards calculator: ${y.n} yard${y.n===1?"":"s"}, ${f(y.cars)} cars`;$("cTMs").textContent="From your yards and packages"}}
 SRC.onclick=()=>{if(man){man=false;try{localStorage.setItem(KM,"0")}catch(e){}setMode();render()}};
 const goMan=()=>{if(!man){man=true;try{localStorage.setItem(KM,"1")}catch(e){}setMode()}};
-C.value=rd(KEY,+P.get("cars")||300);B.value=rd(KB,+P.get("bill")||23546);E.value=rd(KE,+P.get("enq")||105);
+C.value=rd(KEY,BLANK?"":(+P.get("cars")||300));B.value=rd(KB,BLANK?"":(+P.get("bill")||23546));E.value=rd(KE,BLANK?"":(+P.get("enq")||105));[C,B,E].forEach(x=>x.placeholder="0");
 setMode();
 function render(){
   const cars=Math.max(0,Math.round(+C.value||0)),bill=Math.max(0,+B.value||0),enq=Math.max(0,Math.round(+E.value||0));
   const t=TIERS.find(t=>cars>=t.min&&cars<=t.max),fl=t?cars*t.r:0;
-  $("cTM").textContent=m(bill);$("cFL").textContent=m(fl);$("cFLs").textContent=t?`${f(cars)} cars at $${t.r}, one account`:"Under 10 cars lists as a private seller";
+  $("cTM").textContent=m(bill);$("cFL").textContent=m(fl);$("cFLs").textContent=t?`${f(cars)} cars at $${t.r}, one account`:cars>0?"Under 10 cars lists as a private seller":"Put in your cars to see your price";
   $("pcF").textContent=t?"$"+t.r:"–";$("pcT").textContent=cars?m(bill/cars):"–";
   const sv=bill-fl;$("svK").textContent=sv>=0?"YOU SAVE A YEAR":"FLIPP COSTS MORE, A YEAR";$("svK").parentElement.classList.toggle("on",sv>=0);$("svY").textContent=m(Math.abs(sv)*12);$("svM").textContent=m(Math.abs(sv))+" a month";
   const pt=cars?bill/cars:0,w=$("warn");if(t&&pt>0&&pt<t.r*0.8){w.style.display="block";w.textContent=`Check: that bill works out at ${m(pt)} a car. Is it for all ${f(cars)} cars?`}else w.style.display="none";

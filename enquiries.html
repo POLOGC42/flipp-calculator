@@ -41,13 +41,14 @@ hr{border:0;border-top:2px solid var(--line);margin:0 0 12px}
   <p class="how"><b>How it works:</b> 3 in every 100 visitors send an enquiry. We're aiming for motors to get 37% of all enquiries. Your share of motors enquiries matches your share of the cars on Flipp.</p>
 </div>
 <script>{
+const BLANK=(()=>{try{if(window.top===window){["flipp-enquiry-cars","flipp-tm-bill","flipp-tm-enq","flipp-cost-manual","flipp-motors-yards-v3"].forEach(k=>localStorage.removeItem(k));localStorage.setItem("flipp-blank","1")}return localStorage.getItem("flipp-blank")==="1"}catch(e){return false}})();
 const TOTAL=37755;
 const S=[{n:"Soft launch",v:500000,e:5550},{n:"On plan",v:1000000,e:11100,on:1},{n:"Strong launch",v:1500000,e:16650}];
 const f=n=>Math.round(n).toLocaleString("en-NZ");
 const KEY="flipp-enquiry-cars";
 const q=new URLSearchParams(location.search).get("cars");
-let cars=0;try{cars=+localStorage.getItem(KEY)}catch(e){}if(!(cars>0))cars=+q||300;
-const inp=document.getElementById("cars");inp.value=cars;
+let cars=0;try{cars=+localStorage.getItem(KEY)}catch(e){}if(!(cars>0))cars=BLANK?0:(+q||300);
+const inp=document.getElementById("cars");inp.value=cars||"";inp.placeholder="0";
 const C=document.getElementById("cards");
 C.innerHTML=S.map((s,i)=>`<div class="c${s.on?" on":""}"><h2>${s.n}</h2><p class="k">Visitors in month 1</p><p class="big">${f(s.v)}</p><hr><div class="two"><div><p class="k">Total enquiries</p><p class="mid">${f(s.v*0.03)}</p></div><div><p class="k">For motors</p><p class="mid">${f(s.e)}</p></div></div><hr><p class="k" id="f${i}"></p><div class="you"><b id="y${i}"></b><span>enquiries a month</span></div></div>`).join("");
 function render(){const c=Math.max(0,Math.round(+inp.value||0));

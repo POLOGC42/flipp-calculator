@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Who we are</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; }
+  body { font-family: "DM Sans", Arial, sans-serif; color: #0b0b0f; }
+  .stage { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; transform-origin: 0 0; background: #fff; }
+  .a { position: absolute; margin: 0; }
+  .band { left: 0; top: 0; width: 1440px; height: 163px; background: #0074fd; }
+  .label { left: 65px; top: 56px; font-size: 17px; font-weight: 700; letter-spacing: .3em; color: #fff; }
+  h1.a { color: #fff; left: 65px; top: 86px; width: 1100px; white-space: nowrap; font-size: 48px; line-height: 1.17; font-weight: 600; letter-spacing: -.01em; }
+  .intro { left: 65px; top: 206px; width: 640px; font-size: 21px; line-height: 1.45; color: #55555f; }
+  .intro b { color: #0b0b0f; font-weight: 600; }
+  .chips { left: 65px; top: 340px; display: flex; gap: 12px; }
+  .chip { background: #e6f1ff; color: #0074fd; border-radius: 99px; padding: 9px 18px; font-size: 17px; font-weight: 600; white-space: nowrap; }
+  .bev { left: 65px; top: 418px; width: 640px; height: 284px; box-sizing: border-box; background: #f3f3f5; border-radius: 22px; padding: 30px 34px; }
+  .bev img { position: absolute; left: 34px; top: 30px; width: 116px; height: 116px; border-radius: 50%; object-fit: cover; }
+  .bev .n { position: absolute; left: 176px; top: 50px; margin: 0; font-size: 28px; font-weight: 700; }
+  .bev .r { position: absolute; left: 176px; top: 92px; margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .2em; color: #0074fd; }
+  .bev .t { position: absolute; left: 34px; top: 170px; width: 572px; margin: 0; font-size: 18px; line-height: 1.45; color: #33333d; }
+  .tiles { left: 754px; top: 206px; width: 621px; height: 496px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 20px; }
+  .tile { position: relative; border-radius: 18px; overflow: hidden; background-size: cover; background-position: center top; }
+  .tile span { position: absolute; left: 0; right: 0; bottom: 0; padding: 13px 20px; font-size: 22px; font-weight: 700; color: #fff; }
+</style>
+</head><body>
+<div class="stage" id="stage">
+  <div class="a band"></div>
+  <p class="a label">WHO WE ARE</p>
+  <h1 class="a">New Zealand's own marketplace</h1>
+  <p class="a intro"><b>Kiwi owned and run.</b> One place to buy, sell and flip: property, motors, everyday marketplace and charity. Fair prices that stay fair, every buyer verified, and a Kiwi team that answers.</p>
+  <div class="a chips"><span class="chip">Kiwi owned</span><span class="chip">4 marketplaces in one</span><span class="chip">Launching 1 May 2027</span></div>
+  <div class="a bev">
+    <img src="bevin.jpg" alt="Bevin Phillips">
+    <p class="n">Bevin Phillips</p>
+    <p class="r">DIRECTOR</p>
+    <p class="t">Bevin founded real estate and car dealership magazines, scaled them and sold them to Kerry Packer's ACP Media. Now he's bringing that experience to a fairer marketplace, built in New Zealand for New Zealand.</p>
+  </div>
+  <div class="a tiles">
+    <div class="tile" style="background-image:url(cat-property.jpg)"><span style="background:rgba(255,20,90,.92)">Property</span></div>
+    <div class="tile" style="background-image:url(cat-motors.jpg)"><span style="background:rgba(0,116,253,.95)">Motors</span></div>
+    <div class="tile" style="background-image:url(cat-marketplace.jpg)"><span style="background:rgba(140,40,240,.92)">Marketplace</span></div>
+    <div class="tile" style="background-image:url(cat-charity.jpg)"><span style="background:rgba(230,30,210,.92)">Charity</span></div>
+  </div>
+</div>
+<script>
+  const st = document.getElementById('stage');
+  function fit() { const z = Math.min(innerWidth / 1440, innerHeight / 810); st.style.transform = `scale(${z})`;
+    st.style.left = Math.max(0, (innerWidth - 1440 * z) / 2) + 'px'; st.style.top = Math.max(0, (innerHeight - 810 * z) / 2) + 'px'; }
+  addEventListener('resize', fit); fit();
+  addEventListener('keydown', e => { if (parent !== window) parent.postMessage({ flippKey: e.key }, '*'); });
+</script>
+</body></html>

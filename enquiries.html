@@ -34,14 +34,25 @@ hr{border:0;border-top:2px solid var(--line);margin:0 0 10px}
 .c.on .you b{color:#fff}
 .you span{font-size:22px;color:var(--blue)}
 .c.on .you span{color:#fff}
+.cards{height:496px;margin-top:0!important;align-items:stretch}
+.c{display:flex;flex-direction:column;padding:24px 30px 24px!important}
+.c h2{font-size:28px;margin:0 0 8px!important}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1.5px solid var(--line);min-height:62px}
+.c.on .ln{border-color:rgba(255,255,255,.3)}
+.ln .l,.you .l{font-size:18px;color:var(--ink);font-weight:600;display:flex;flex-direction:column;line-height:1.2}
+.ln small,.you small{font-size:14.5px;font-weight:400;color:var(--mute);margin-top:2px}
+.c.on .ln .l,.c.on .you .l{color:#fff}.c.on .ln small,.c.on .you small{color:#dce7ff}
+.ln b{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ln input{font:inherit;font-size:24px;font-weight:700;width:120px;text-align:center;border:2.5px solid #fff;border-radius:10px;padding:4px 6px;background:#fff;color:var(--ink)}
+.ln input:focus{outline:3px solid #9cc2ff}
+.you{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.you b{font-size:60px;font-weight:700;line-height:1;color:var(--blue)}
+.c.on .you b{color:#fff}
 </style></head><body>
 <div class="stage" id="stage">
   <div class="hdr"><p class="label">OUR GOAL</p>
   <h1>65% of the total Motor listings</h1></div>
-  <p class="sub">That's 37,755 cars on Flipp. Your
-    <label class="carsbox"><input id="cars" type="number" min="0" step="1" inputmode="numeric" aria-label="Your total cars"> cars</label><span class="share">are <b id="pct"></b> of them. Here's what that means in month 1.</span></p>
   <div class="cards" id="cards"></div>
-  <p class="how"><b>How it works:</b> 3 in every 100 visitors send an enquiry. We're aiming for motors to get 37% of all enquiries. Your share of motors enquiries matches your share of the cars on Flipp.</p>
 </div>
 <script>{
 const BLANK=(()=>{try{if(window.top===window){["flipp-enquiry-cars","flipp-tm-bill","flipp-tm-enq","flipp-cost-manual","flipp-motors-yards-v3"].forEach(k=>localStorage.removeItem(k));localStorage.setItem("flipp-blank","1")}return localStorage.getItem("flipp-blank")==="1"}catch(e){return false}})();
@@ -51,13 +62,13 @@ const f=n=>Math.round(n).toLocaleString("en-NZ");
 const KEY="flipp-enquiry-cars";
 const q=new URLSearchParams(location.search).get("cars");
 let cars=0;try{cars=+localStorage.getItem(KEY)}catch(e){}if(!(cars>0))cars=BLANK?0:(+q||300);
-const inp=document.getElementById("cars");inp.value=cars||"";inp.placeholder="0";
 const C=document.getElementById("cards");
-C.innerHTML=S.map((s,i)=>`<div class="c${s.on?" on":""}"><h2>${s.n}</h2><p class="k">Visitors in month 1</p><p class="big">${f(s.v)}</p><hr><div class="two"><div><p class="k">Total enquiries</p><p class="mid">${f(s.v*0.03)}</p></div><div><p class="k">For motors</p><p class="mid">${f(s.e)}</p></div></div><hr><p class="k" id="f${i}"></p><div class="you"><b id="y${i}"></b><span>enquiries a month</span></div></div>`).join("");
+C.innerHTML=S.map((s,i)=>`<div class="c${s.on?" on":""}"><h2>${s.n}</h2><div class="ln"><span class="l">Visitors in month 1</span><b>${f(s.v)}</b></div><div class="ln"><span class="l">Total enquiries<small>3 in every 100 visitors</small></span><b>${f(s.v*0.03)}</b></div><div class="ln"><span class="l">For motors<small>Our aim: 37% of all enquiries</small></span><b>${f(s.e)}</b></div><div class="ln"><span class="l">Motor listings on Flipp<small>65% of the NZ market</small></span><b>${f(TOTAL)}</b></div><div class="ln"><span class="l">Your cars<small id="p${i}"></small></span>${s.on?'<input id="cars" type="number" min="0" step="1" inputmode="numeric" aria-label="Your total cars">':`<b id="cv${i}"></b>`}</div><div class="you"><span class="l">Your enquiries<small>a month, same share as your cars</small></span><b id="y${i}"></b></div></div>`).join("");
 function render(){const c=Math.max(0,Math.round(+inp.value||0));
-  const pc=c/TOTAL*100;document.getElementById("pct").textContent=(pc>0&&pc<0.1?pc.toFixed(2):pc.toFixed(1))+"%";
-  S.forEach((s,i)=>{document.getElementById("f"+i).textContent=`For your ${f(c)} cars`;document.getElementById("y"+i).textContent=f(c/TOTAL*s.e)});
+  const pc=c/TOTAL*100,ps=(pc>0&&pc<0.1?pc.toFixed(2):pc.toFixed(1))+"% of the listings";
+  S.forEach((s,i)=>{document.getElementById("p"+i).textContent=ps;const v=document.getElementById("cv"+i);if(v)v.textContent=f(c);document.getElementById("y"+i).textContent=f(c/TOTAL*s.e)});
   if(c>0)try{localStorage.setItem(KEY,c)}catch(e){}}
+const inp=document.getElementById("cars");inp.value=cars||"";inp.placeholder="0";
 inp.addEventListener("input",render);render();
 const sync=()=>{const c=+(localStorage.getItem(KEY)||0);if(c&&c!==+inp.value&&document.activeElement!==inp){inp.value=c;render()}};
 addEventListener("storage",sync);addEventListener("focus",sync);document.addEventListener("visibilitychange",sync);setInterval(sync,700);

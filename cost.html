@@ -14,7 +14,8 @@ h1{font-size:48px;font-weight:700;letter-spacing:-.01em;margin:12px 0 18px;line-
 .f input{font:inherit;font-size:22px;font-weight:700;color:var(--ink);width:120px;text-align:center;border:2px solid var(--blue);border-radius:9px;padding:3px 6px;background:#fff}
 .f.tm{background:#fde7f1;color:var(--pink)}.f.tm input{border-color:var(--pink)}
 input:focus{outline:3px solid #9cc2ff}
-.note{font-size:16px;color:var(--pink);font-weight:600;margin:8px 0 0}.warn{display:none;width:max-content;margin-top:6px;font-size:16px;font-weight:700;color:#fff;background:var(--pink);border-radius:8px;padding:4px 10px;}
+.note{font-size:16px;color:var(--pink);font-weight:600;margin:8px 0 0}.src{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:99px;padding:8px 14px;cursor:pointer;background:#eaf2ff;color:var(--blue)}.src.man{background:var(--blue);color:#fff}
+.warn{display:none;width:max-content;margin-top:6px;font-size:16px;font-weight:700;color:#fff;background:var(--pink);border-radius:8px;padding:4px 10px;}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:22px}
 .c{background:var(--card);border-radius:18px;padding:22px 24px}
 .c.on{background:var(--blue);color:#fff}
@@ -37,13 +38,14 @@ input:focus{outline:3px solid #9cc2ff}
   <p class="label">COST PER ENQUIRY</p>
   <h1>Each enquiry costs less, and every one is verified</h1>
   <div class="ins">
-    <label class="f tm">Competitor bill last month, all yards $<input id="bill" type="number" min="0" step="1" aria-label="Competitor bill last month"></label>
+    <label class="f tm">Competitor, a month $<input id="bill" type="number" min="0" step="1" aria-label="Competitor bill last month"></label>
     <label class="f tm">Competitor enquiries <input id="enq" type="number" min="0" step="1" aria-label="Competitor enquiries last month"></label>
     <label class="f">Your cars <input id="cars" type="number" min="0" step="1" aria-label="Your total cars"></label>
+    <button class="src" id="src" type="button"></button>
   </div>
-  <p class="note"><span id="nt">Bill and enquiries for the same cars as 'Your cars'. Competitor enquiries only, not your website, Facebook, phone or walk-ins.</span></p><p class="warn" id="warn"></p>
+  <p class="note"><span id="nt">Competitor enquiries only, not your website, Facebook, phone or walk-ins.</span></p><p class="warn" id="warn"></p>
   <div class="cards">
-    <div class="c"><p class="k">COMPETITOR, A MONTH</p><p class="v" id="cTM"></p><p class="s">Your bill last month</p></div>
+    <div class="c"><p class="k">COMPETITOR, A MONTH</p><p class="v" id="cTM"></p><p class="s" id="cTMs">Your bill last month</p></div>
     <div class="c"><p class="k">FLIPP, A MONTH</p><p class="v b" id="cFL"></p><p class="s" id="cFLs"></p></div>
     <div class="c"><p class="k">PER CAR, A MONTH</p><p class="v"><span class="b" style="color:var(--blue)" id="pcF"></span><small>vs</small><span id="pcT"></span></p><p class="s">Flipp against the competitor</p></div>
     <div class="c on"><p class="k" id="svK">YOU SAVE A YEAR</p><p class="v" id="svY"></p><p class="s" id="svM"></p></div>
@@ -64,7 +66,22 @@ const $=id=>document.getElementById(id),f=n=>Math.round(n).toLocaleString("en-NZ
 const rd=(k,d)=>{let v=0;try{v=+localStorage.getItem(k)}catch(e){}return v>0?v:d};
 const wr=(k,v)=>{if(v>0)try{localStorage.setItem(k,v)}catch(e){}};
 const C=$("cars"),B=$("bill"),E=$("enq");
+const LIM=[10,15,25,35,50,75,100,125,150];
+const RC={Lite:[1389,1809,2629,3309,3929,5049,6069,6959,7639],Standard:[2039,2819,4189,5099,6119,7599,8729,10089,10999],Enhanced:[2489,3449,5319,6579,8159,10009,11449,12929,14059],Premium:[3629,4999,7639,9659,12579,15949,18989,21909,24719],Ultimate:[4849,6829,10359,13119,16979,22049,26569,30759,34729]};
+const KM="flipp-cost-manual",KY="flipp-motors-yards-v3";
+function yards(){let Y;try{Y=JSON.parse(localStorage.getItem(KY))}catch(e){}
+  if(!Array.isArray(Y)||!Y.length)Y=[30,100,70,50,50].map(c=>({c,p:"Lite"}));
+  let cars=0,tm=0,n=0;Y.forEach(y=>{const c=Math.round(+y.c||0);if(c<=0||!RC[y.p])return;const i=LIM.findIndex(l=>c<=l),k=i<0?LIM.length-1:i;cars+=c;tm+=RC[y.p][k];n++});
+  return{cars,tm,n}}
+let man=false;try{man=localStorage.getItem(KM)==="1"}catch(e){}
+const SRC=$("src");
+function setMode(){SRC.classList.toggle("man",man);
+  if(man){SRC.textContent="Use the yards calculator";$("cTMs").textContent="Your bill last month"}
+  else{const y=yards();B.value=y.tm;C.value=y.cars;SRC.textContent=`From the yards calculator: ${y.n} yard${y.n===1?"":"s"}, ${f(y.cars)} cars`;$("cTMs").textContent="From your yards and packages"}}
+SRC.onclick=()=>{if(man){man=false;try{localStorage.setItem(KM,"0")}catch(e){}setMode();render()}};
+const goMan=()=>{if(!man){man=true;try{localStorage.setItem(KM,"1")}catch(e){}setMode()}};
 C.value=rd(KEY,+P.get("cars")||300);B.value=rd(KB,+P.get("bill")||23546);E.value=rd(KE,+P.get("enq")||105);
+setMode();
 function render(){
   const cars=Math.max(0,Math.round(+C.value||0)),bill=Math.max(0,+B.value||0),enq=Math.max(0,Math.round(+E.value||0));
   const t=TIERS.find(t=>cars>=t.min&&cars<=t.max),fl=t?cars*t.r:0;
@@ -75,9 +92,9 @@ function render(){
   $("e0").textContent=f(enq);$("p0").textContent=enq?m(bill/enq):"–";
   SC.forEach((s,i)=>{const e=Math.round(cars/TOTAL*s);$("e"+(i+1)).textContent=f(e);$("p"+(i+1)).textContent=e&&t?m(fl/e):"–"});
 }
-C.oninput=()=>{render();wr(KEY,Math.round(+C.value))};B.oninput=()=>{render();wr(KB,+B.value)};E.oninput=()=>{render();wr(KE,Math.round(+E.value))};
+C.oninput=()=>{goMan();render();wr(KEY,Math.round(+C.value))};B.oninput=()=>{goMan();render();wr(KB,+B.value)};E.oninput=()=>{render();wr(KE,Math.round(+E.value))};
 render();
-const sync=()=>{const c=rd(KEY,0);if(c&&c!==+C.value&&document.activeElement!==C){C.value=c;render()}};
+const sync=()=>{if(!man){const y=yards();if(y.tm!==+B.value||y.cars!==+C.value){setMode();render()}return}const c=rd(KEY,0);if(c&&c!==+C.value&&document.activeElement!==C){C.value=c;render()}};
 addEventListener("storage",sync);addEventListener("focus",sync);document.addEventListener("visibilitychange",sync);setInterval(sync,700);
 const st=$("stage");
 function fit(){const z=Math.min(innerWidth/1440,innerHeight/810);st.style.transform=`scale(${z})`;st.style.left=Math.max(0,(innerWidth-1440*z)/2)+"px";st.style.top=Math.max(0,(innerHeight-810*z)/2)+"px"}

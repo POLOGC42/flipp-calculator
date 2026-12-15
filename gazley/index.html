@@ -40,7 +40,7 @@
   <div class="slide"><img src="s3.jpg" alt="Pricing"></div>
   <div class="slide" data-live><iframe src="../?v=9&amp;n=c#fit" title="Yards calculator"></iframe></div>
   <div class="slide" data-live><iframe src="../cost.html?v=5" title="Cost per enquiry"></iframe></div>
-  <div class="slide"><img src="s6.jpg?v=2" alt="Verified buyers"></div>
+  <div class="slide" data-dark><iframe src="verified.html?v=1" title="Verified buyers"></iframe></div>
   <img id="logo" src="logo.png" alt="">
 </div>
 <div id="bar">
@@ -68,7 +68,9 @@
     i = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((s, k) => s.classList.toggle('on', k === i));
     count.textContent = (i + 1) + ' / ' + slides.length;
-    document.getElementById('logo').style.display = slides[i].hasAttribute('data-cover') ? 'none' : '';
+    const lg = document.getElementById('logo');
+    lg.style.display = slides[i].hasAttribute('data-cover') ? 'none' : '';
+    lg.src = slides[i].hasAttribute('data-dark') ? 'logo-white.png' : 'logo.png';
     history.replaceState(null, '', '#' + (i + 1));
     if (!slides[i].hasAttribute('data-live')) window.focus();
   }
@@ -86,6 +88,7 @@
   document.addEventListener('fullscreenchange', () => { stage.style.top = isFull() ? '50%' : 'calc(50% - 34px)'; });
   document.addEventListener('webkitfullscreenchange', () => { syncFull(); fit(); stage.style.top = isFull() ? '50%' : 'calc(50% - 34px)'; });
 
+  addEventListener('message', e => { const k = e.data && e.data.flippKey; if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') show(i + 1); else if (k === 'ArrowLeft' || k === 'PageUp') show(i - 1); });
   addEventListener('keydown', e => {
     if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
     else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }

@@ -49,7 +49,7 @@ const q=new URLSearchParams(location.search).get("cars");
 let cars=0;try{cars=+localStorage.getItem(KEY)}catch(e){}if(!(cars>0))cars=+q||300;
 const inp=document.getElementById("cars");inp.value=cars;
 const C=document.getElementById("cards");
-C.innerHTML=S.map((s,i)=>`<div class="c${s.on?" on":""}"><h2>${s.n}</h2><p class="k">Visitors in month 1</p><p class="big">${f(s.v)}</p><hr><div class="two"><div><p class="k">Across Flipp</p><p class="mid">${f(s.v*0.03)}</p></div><div><p class="k">For motors</p><p class="mid">${f(s.e)}</p></div></div><hr><p class="k" id="f${i}"></p><div class="you"><b id="y${i}"></b><span>enquiries a month</span></div></div>`).join("");
+C.innerHTML=S.map((s,i)=>`<div class="c${s.on?" on":""}"><h2>${s.n}</h2><p class="k">Visitors in month 1</p><p class="big">${f(s.v)}</p><hr><div class="two"><div><p class="k">Total enquiries</p><p class="mid">${f(s.v*0.03)}</p></div><div><p class="k">For motors</p><p class="mid">${f(s.e)}</p></div></div><hr><p class="k" id="f${i}"></p><div class="you"><b id="y${i}"></b><span>enquiries a month</span></div></div>`).join("");
 function render(){const c=Math.max(0,Math.round(+inp.value||0));
   const pc=c/TOTAL*100;document.getElementById("pct").textContent=(pc>0&&pc<0.1?pc.toFixed(2):pc.toFixed(1))+"%";
   S.forEach((s,i)=>{document.getElementById("f"+i).textContent=`For your ${f(c)} cars`;document.getElementById("y"+i).textContent=f(c/TOTAL*s.e)});

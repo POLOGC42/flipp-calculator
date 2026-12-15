@@ -6,35 +6,36 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#fff}
 body{font-family:"DM Sans",Arial,sans-serif;color:var(--ink)}
-.stage{width:1440px;height:810px;padding:40px 72px 30px;transform-origin:0 0;position:absolute;left:0;top:0}
-.label{font-size:20px;font-weight:700;letter-spacing:.3em;color:var(--blue);margin:0}
-h1{font-size:48px;font-weight:600;letter-spacing:-.01em;margin:12px 0 14px;line-height:1.08}
+.stage{width:1440px;height:810px;padding:59px 65px 0;transform-origin:0 0;position:absolute;left:0;top:0}
+.label{font-size:17px;line-height:1.2;font-weight:700;letter-spacing:.3em;color:var(--blue);margin:0}
+.hdr{height:191px}
+h1{font-size:48px;font-weight:600;letter-spacing:-.01em;margin:18px 0 0;line-height:1.17;max-width:720px}
 .sub{font-size:22px;color:var(--mute);margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .carsbox{display:inline-flex;align-items:center;gap:10px;background:#eaf2ff;border-radius:14px;padding:6px 8px 6px 16px;color:var(--blue);font-weight:700}
 .carsbox input{font:inherit;font-size:26px;font-weight:700;color:var(--ink);width:120px;text-align:center;border:2px solid var(--blue);border-radius:10px;padding:4px 6px;background:#fff}
 .carsbox input:focus{outline:3px solid #9cc2ff}
 .share{font-size:22px;color:var(--mute)}.share b{color:var(--blue);font-weight:700}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two .k{font-size:18px}
-.how{font-size:18px;color:var(--mute);margin:18px 0 0}.how b{color:var(--ink);font-weight:600}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:24px}
-.c{background:var(--card);border-radius:24px;padding:28px 36px 26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two .k{font-size:16px}
+.how{font-size:17px;color:var(--mute);margin:14px 0 0}.how b{color:var(--ink);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:18px}
+.c{background:var(--card);border-radius:22px;padding:20px 30px 18px}
 .c.on{background:var(--blue);color:#fff}
-.c h2{font-size:30px;font-weight:600;margin:0 0 14px}
-.k{font-size:21px;color:var(--mute);margin:0}
+.c h2{font-size:26px;font-weight:600;margin:0 0 6px}
+.k{font-size:18px;color:var(--mute);margin:0}
 .c.on .k{color:#dce7ff}
-.big{font-size:54px;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:2px 0 12px}
-.mid{font-size:34px;font-weight:600;margin:4px 0 12px}
-hr{border:0;border-top:2px solid var(--line);margin:0 0 12px}
+.big{font-size:44px;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:2px 0 10px}
+.mid{font-size:28px;font-weight:600;margin:2px 0 10px}
+hr{border:0;border-top:2px solid var(--line);margin:0 0 10px}
 .c.on hr{border-color:rgba(255,255,255,.35)}
 .you{display:flex;align-items:baseline;gap:14px;margin-top:4px}
-.you b{font-size:72px;font-weight:700;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.you b{font-size:58px;font-weight:700;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
 .c.on .you b{color:#fff}
 .you span{font-size:22px;color:var(--blue)}
 .c.on .you span{color:#fff}
 </style></head><body>
 <div class="stage" id="stage">
-  <p class="label">OUR GOAL</p>
-  <h1>65% of the total New Zealand marketplace for Motor listings</h1>
+  <div class="hdr"><p class="label">OUR GOAL</p>
+  <h1>65% of the total New Zealand marketplace for Motor listings</h1></div>
   <p class="sub">That's 37,755 cars on Flipp. Your
     <label class="carsbox"><input id="cars" type="number" min="0" step="1" inputmode="numeric" aria-label="Your total cars"> cars</label><span class="share">are <b id="pct"></b> of them. Here's what that means in month 1.</span></p>
   <div class="cards" id="cards"></div>

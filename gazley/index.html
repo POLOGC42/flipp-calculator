@@ -26,6 +26,7 @@
   #bar button.full { background: #1463ff; font-weight: 600; }
   #bar button.full:hover { background: #3a7cff; }
   #count { min-width: 56px; text-align: center; opacity: .85; font-variant-numeric: tabular-nums; }
+  #uline { position: absolute; left: 0; right: 0; bottom: 0; height: 1%; background: #0066ff; z-index: 4; pointer-events: none; }
   #logo { position: absolute; left: 47.93%; top: 91.94%; width: 2.292%; height: 3.704%; object-fit: contain; z-index: 4; pointer-events: none; }
   .live { position: absolute; top: 10px; right: 10px; z-index: 5; font-size: 12px; font-weight: 600;
     color: #1463ff; background: #eaf1ff; padding: 4px 10px; border-radius: 999px; pointer-events: none;
@@ -36,12 +37,13 @@
 <div id="stage">
   <div class="slide" data-cover><img src="s0.jpg" alt="Flipp" style="object-fit:cover"></div>
   <div class="slide" data-cover><img src="s1.jpg" alt="Flipp: New Zealand's new marketplace"></div>
-  <div class="slide" data-live><iframe src="../enquiries.html?v=5" title="Our goal"></iframe></div>
-  <div class="slide"><img src="s3.jpg" alt="Pricing"></div>
-  <div class="slide" data-live><iframe src="../?v=15&amp;n=c#fit" title="Yards calculator"></iframe></div>
-  <div class="slide" data-live><iframe src="../cost.html?v=5" title="Cost per enquiry"></iframe></div>
-  <div class="slide"><iframe src="verified.html?v=3" title="Verified buyers"></iframe></div>
+  <div class="slide" data-live><iframe src="../enquiries.html?v=6" title="Our goal"></iframe></div>
+  <div class="slide"><iframe src="pricing.html?v=1" title="Pricing"></iframe></div>
+  <div class="slide" data-live><iframe src="../?v=17&amp;n=c#fit" title="Yards calculator"></iframe></div>
+  <div class="slide" data-live><iframe src="../cost.html?v=6" title="Cost per enquiry"></iframe></div>
+  <div class="slide"><iframe src="verified.html?v=4" title="Verified buyers"></iframe></div>
   <img id="logo" src="logo.png" alt="">
+  <div id="uline"></div>
 </div>
 <div id="bar">
   <button id="prev" aria-label="Previous slide">&#8592;</button>
@@ -70,6 +72,7 @@
     count.textContent = (i + 1) + ' / ' + slides.length;
     const lg = document.getElementById('logo');
     lg.style.display = slides[i].hasAttribute('data-cover') ? 'none' : '';
+    document.getElementById('uline').style.display = lg.style.display;
     lg.src = slides[i].hasAttribute('data-dark') ? 'logo-white.png' : 'logo.png';
     history.replaceState(null, '', '#' + (i + 1));
     if (!slides[i].hasAttribute('data-live')) window.focus();

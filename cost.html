@@ -20,31 +20,31 @@ h1{font-size:48px;font-weight:600;letter-spacing:-.01em;margin:10px 0 0;line-hei
 input:focus{outline:3px solid #9cc2ff}
 .note{font-size:16px;color:var(--pink);font-weight:600;margin:8px 0 0}.src{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:99px;padding:8px 14px;cursor:pointer;background:#eaf2ff;color:var(--blue)}.src.man{background:var(--blue);color:#fff}
 .warn{display:none;width:max-content;margin-top:6px;font-size:16px;font-weight:700;color:#fff;background:var(--pink);border-radius:8px;padding:4px 10px;}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:14px}
-.c{background:var(--card);border-radius:18px;padding:22px 22px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:0}
+.c{background:var(--card);border-radius:18px;padding:30px 24px}
 .c.on{background:var(--blue);color:#fff}
 .c .k{font-size:15px;font-weight:700;letter-spacing:.22em;color:var(--mute);margin:0}
 .c.on .k{color:#dce7ff}
-.c .v{font-size:42px;font-weight:700;letter-spacing:-.01em;margin:6px 0 4px;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c .v{font-size:50px;font-weight:700;letter-spacing:-.01em;margin:6px 0 4px;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
 .c .v.b{color:var(--blue)}.c .v small{font-size:22px;color:var(--mute);font-weight:600;margin:0 6px}
 .c .s{font-size:16px;color:var(--mute);margin:0}.c.on .s{color:#dce7ff}
-.head{display:grid;grid-template-columns:44px 1.6fr 1fr 1fr;padding:0 2.5px;margin:24px 0 8px;font-size:15px;font-weight:700;letter-spacing:.22em}
+.head{display:grid;grid-template-columns:44px 1.6fr 1fr 1fr;padding:0 2.5px;margin:30px 0 10px;font-size:15px;font-weight:700;letter-spacing:.22em}
 .head span{text-align:center}.head .pe{color:var(--blue)}
-.rows{display:grid;gap:14px}
-.r{display:grid;grid-template-columns:44px 1.6fr 1fr 1fr;align-items:center;border:2.5px solid;border-radius:12px;overflow:hidden;height:50px;font-size:20px}
+.rows{display:grid;gap:16px}
+.r{display:grid;grid-template-columns:44px 1.6fr 1fr 1fr;align-items:center;border:2.5px solid;border-radius:12px;overflow:hidden;height:56px;font-size:20px}
 .r .sw{height:100%}.r .n{padding-left:20px}.r span{font-variant-numeric:tabular-nums}.r .m{text-align:center}.r .p{text-align:center;font-weight:700;color:var(--blue)}
 .r.tm{border-color:var(--pink)}.r.tm .sw{background:var(--pink)}.r.tm .p{color:var(--ink)}
 .r.s1{border-color:#8fb8ff}.r.s1 .sw{background:#6ea3ff}
 .r.s2{border-color:var(--blue);background:#eaf2ff;font-weight:700}.r.s2 .sw{background:var(--blue)}
 .r.s3{border-color:#0a3d99}.r.s3 .sw{background:#0a3d99}
 .cards .c{background:#0074fd!important;color:#fff}.cards .c .k,.cards .c .s{color:#dce7ff!important}.cards .c .v,.cards .c .v.b,.cards .c .b,.cards .c #pcT,.cards .c small{color:#fff!important}.cards .c.red{background:#e8232a!important}.cards .c.red .k,.cards .c.red .s{color:#ffe0e1!important}.ins .f{background:#fff!important;border:2.5px solid #0074fd;color:#0074fd!important}.ins .f input{border-color:#0074fd!important}.ins .f.tm{border-color:#e8232a;color:#e8232a!important}.ins .f.tm input{border-color:#e8232a!important}.r.s2{background:#e6f1ff!important;color:var(--ink)!important}.r.s2 .n,.r.s2 .m{color:var(--ink)!important}.r.s2 .p{color:#0074fd!important}
+.ins{display:none!important}.rin{font:inherit;font-size:20px;font-weight:700;width:150px;height:36px;text-align:center;border:2.5px solid #e8232a;border-radius:9px;background:#fff;color:var(--ink);padding:0 6px}.rin:focus{outline:3px solid #ffc2c4}
 </style></head><body>
 <div class="stage" id="stage">
   <div class="hdr"><p class="label">COST PER ENQUIRY</p>
   <h1>Each enquiry costs less</h1></div>
   <div class="ins">
     <label class="f tm">Competitor, a month $<input id="bill" type="number" min="0" step="1" aria-label="Competitor bill last month"></label>
-    <label class="f tm">Competitor enquiries <input id="enq" type="number" min="0" step="1" aria-label="Competitor enquiries last month"></label>
     <label class="f">Your cars <input id="cars" type="number" min="0" step="1" aria-label="Your total cars"></label>
     <button class="src" id="src" type="button"></button>
   </div>
@@ -57,7 +57,7 @@ input:focus{outline:3px solid #9cc2ff}
   </div>
   <div class="head"><span></span><span></span><span>ENQUIRIES A MONTH</span><span class="pe">PER ENQUIRY</span></div>
   <div class="rows">
-    <div class="r tm"><i class="sw"></i><span class="n">Competitor, last month</span><span class="m" id="e0"></span><span class="p" id="p0"></span></div>
+    <div class="r tm"><i class="sw"></i><span class="n">Competitor, last month</span><span class="m"><span id="e0" hidden></span><input id="enq" class="rin" type="number" min="0" step="1" aria-label="Competitor enquiries last month"></span><span class="p" id="p0"></span></div>
     <div class="r s1"><i class="sw"></i><span class="n">Flipp month 1, soft launch</span><span class="m" id="e1"></span><span class="p" id="p1"></span></div>
     <div class="r s2"><i class="sw"></i><span class="n">Flipp month 1, on plan</span><span class="m" id="e2"></span><span class="p" id="p2"></span></div>
     <div class="r s3"><i class="sw"></i><span class="n">Flipp month 1, strong launch</span><span class="m" id="e3"></span><span class="p" id="p3"></span></div>
@@ -79,7 +79,7 @@ function yards(){let Y;try{Y=JSON.parse(localStorage.getItem(KY))}catch(e){}
   if(!Array.isArray(Y)||!Y.length)Y=BLANK?[]:[30,100,70,50,50].map(c=>({c,p:"Lite"}));
   let cars=0,tm=0,n=0;Y.forEach(y=>{const c=Math.round(+y.c||0);if(c<=0||!RC[y.p])return;const i=LIM.findIndex(l=>c<=l),k=i<0?LIM.length-1:i;cars+=c;tm+=RC[y.p][k];n++});
   return{cars,tm,n}}
-let man=false;try{man=localStorage.getItem(KM)==="1"}catch(e){}
+let man=false;
 const SRC=$("src");
 function setMode(){SRC.classList.toggle("man",man);
   if(man){SRC.textContent="Use the yards calculator";$("cTMs").textContent="Your bill last month"}

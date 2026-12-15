@@ -26,6 +26,7 @@
   #bar button.full { background: #1463ff; font-weight: 600; }
   #bar button.full:hover { background: #3a7cff; }
   #count { min-width: 56px; text-align: center; opacity: .85; font-variant-numeric: tabular-nums; }
+  #logo { position: absolute; left: 47.93%; top: 91.94%; width: 2.292%; height: 3.704%; object-fit: contain; z-index: 4; pointer-events: none; }
   .live { position: absolute; top: 10px; right: 10px; z-index: 5; font-size: 12px; font-weight: 600;
     color: #1463ff; background: #eaf1ff; padding: 4px 10px; border-radius: 999px; pointer-events: none;
     letter-spacing: .02em; }
@@ -33,13 +34,14 @@
 </head>
 <body>
 <div id="stage">
-  <div class="slide"><img src="s0.jpg" alt="Flipp" style="object-fit:cover"><img src="s0-logo.png" alt="" style="position:absolute;left:6.667%;top:89.63%;width:2.29%;height:3.7%;object-fit:contain"></div>
-  <div class="slide"><img src="s1.jpg" alt="Flipp: New Zealand's new marketplace"></div>
-  <div class="slide" data-live><iframe src="../enquiries.html?v=4" title="Our goal"></iframe></div>
+  <div class="slide" data-cover><img src="s0.jpg" alt="Flipp" style="object-fit:cover"></div>
+  <div class="slide" data-cover><img src="s1.jpg" alt="Flipp: New Zealand's new marketplace"></div>
+  <div class="slide" data-live><iframe src="../enquiries.html?v=5" title="Our goal"></iframe></div>
   <div class="slide"><img src="s3.jpg" alt="Pricing"></div>
-  <div class="slide" data-live><iframe src="../?v=8&amp;n=c#fit" title="Yards calculator"></iframe></div>
-  <div class="slide" data-live><iframe src="../cost.html?v=4" title="Cost per enquiry"></iframe></div>
-  <div class="slide"><img src="s6.jpg" alt="Verified buyers"></div>
+  <div class="slide" data-live><iframe src="../?v=9&amp;n=c#fit" title="Yards calculator"></iframe></div>
+  <div class="slide" data-live><iframe src="../cost.html?v=5" title="Cost per enquiry"></iframe></div>
+  <div class="slide"><img src="s6.jpg?v=2" alt="Verified buyers"></div>
+  <img id="logo" src="logo.png" alt="">
 </div>
 <div id="bar">
   <button id="prev" aria-label="Previous slide">&#8592;</button>
@@ -66,6 +68,7 @@
     i = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((s, k) => s.classList.toggle('on', k === i));
     count.textContent = (i + 1) + ' / ' + slides.length;
+    document.getElementById('logo').style.display = slides[i].hasAttribute('data-cover') ? 'none' : '';
     history.replaceState(null, '', '#' + (i + 1));
     if (!slides[i].hasAttribute('data-live')) window.focus();
   }

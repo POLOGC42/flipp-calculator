@@ -14,7 +14,7 @@ h1{font-size:48px;font-weight:700;letter-spacing:-.01em;margin:12px 0 18px;line-
 .f input{font:inherit;font-size:22px;font-weight:700;color:var(--ink);width:120px;text-align:center;border:2px solid var(--blue);border-radius:9px;padding:3px 6px;background:#fff}
 .f.tm{background:#fde7f1;color:var(--pink)}.f.tm input{border-color:var(--pink)}
 input:focus{outline:3px solid #9cc2ff}
-.note{font-size:16px;color:var(--pink);font-weight:600;margin:8px 0 0}
+.note{font-size:16px;color:var(--pink);font-weight:600;margin:8px 0 0}.warn{display:none;width:max-content;margin-top:6px;font-size:16px;font-weight:700;color:#fff;background:var(--pink);border-radius:8px;padding:4px 10px;}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:22px}
 .c{background:var(--card);border-radius:18px;padding:22px 24px}
 .c.on{background:var(--blue);color:#fff}
@@ -37,11 +37,11 @@ input:focus{outline:3px solid #9cc2ff}
   <p class="label">COST PER ENQUIRY</p>
   <h1>Each enquiry costs less, and every one is verified</h1>
   <div class="ins">
-    <label class="f tm">Competitor bill last month $<input id="bill" type="number" min="0" step="1" aria-label="Competitor bill last month"></label>
+    <label class="f tm">Competitor bill last month, all yards $<input id="bill" type="number" min="0" step="1" aria-label="Competitor bill last month"></label>
     <label class="f tm">Competitor enquiries <input id="enq" type="number" min="0" step="1" aria-label="Competitor enquiries last month"></label>
     <label class="f">Your cars <input id="cars" type="number" min="0" step="1" aria-label="Your total cars"></label>
   </div>
-  <p class="note">Enquiries from the competitor marketplace only. Leave out your own website, Facebook, phone and walk-ins.</p>
+  <p class="note"><span id="nt">Bill and enquiries for the same cars as 'Your cars'. Competitor enquiries only, not your website, Facebook, phone or walk-ins.</span></p><p class="warn" id="warn"></p>
   <div class="cards">
     <div class="c"><p class="k">COMPETITOR, A MONTH</p><p class="v" id="cTM"></p><p class="s">Your bill last month</p></div>
     <div class="c"><p class="k">FLIPP, A MONTH</p><p class="v b" id="cFL"></p><p class="s" id="cFLs"></p></div>
@@ -70,7 +70,8 @@ function render(){
   const t=TIERS.find(t=>cars>=t.min&&cars<=t.max),fl=t?cars*t.r:0;
   $("cTM").textContent=m(bill);$("cFL").textContent=m(fl);$("cFLs").textContent=t?`${f(cars)} cars at $${t.r}, one account`:"Under 10 cars lists as a private seller";
   $("pcF").textContent=t?"$"+t.r:"–";$("pcT").textContent=cars?m(bill/cars):"–";
-  const sv=bill-fl;$("svK").textContent=sv>=0?"YOU SAVE A YEAR":"DIFFERENCE A YEAR";$("svY").textContent=m(Math.abs(sv)*12);$("svM").textContent=m(Math.abs(sv))+" a month";
+  const sv=bill-fl;$("svK").textContent=sv>=0?"YOU SAVE A YEAR":"FLIPP COSTS MORE, A YEAR";$("svK").parentElement.classList.toggle("on",sv>=0);$("svY").textContent=m(Math.abs(sv)*12);$("svM").textContent=m(Math.abs(sv))+" a month";
+  const pt=cars?bill/cars:0,w=$("warn");if(t&&pt>0&&pt<t.r*0.8){w.style.display="block";w.textContent=`Check: that bill works out at ${m(pt)} a car. Is it for all ${f(cars)} cars?`}else w.style.display="none";
   $("e0").textContent=f(enq);$("p0").textContent=enq?m(bill/enq):"–";
   SC.forEach((s,i)=>{const e=Math.round(cars/TOTAL*s);$("e"+(i+1)).textContent=f(e);$("p"+(i+1)).textContent=e&&t?m(fl/e):"–"});
 }

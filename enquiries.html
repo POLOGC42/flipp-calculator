@@ -34,10 +34,11 @@ hr{border:0;border-top:2px solid var(--line);margin:0 0 10px}
 .c.on .you b{color:#fff}
 .you span{font-size:22px;color:var(--blue)}
 .c.on .you span{color:#fff}
-.cards{height:496px;margin-top:0!important;align-items:stretch}
+.cards{height:436px;margin-top:0!important;align-items:stretch}
+.tot{margin:0 0 16px;height:44px;display:flex;align-items:center;gap:12px;font-size:22px;font-weight:600;color:var(--ink)}.tot b{color:var(--blue);font-size:30px}.tot span{font-size:16px;font-weight:600;color:var(--blue);background:#e6f1ff;border-radius:99px;padding:6px 14px;margin-left:6px}
 .c{display:flex;flex-direction:column;padding:24px 30px 24px!important}
 .c h2{font-size:28px;margin:0 0 8px!important}
-.ln{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1.5px solid var(--line);min-height:62px}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1.5px solid var(--line);min-height:64px}
 .c.on .ln{border-color:rgba(255,255,255,.3)}
 .ln .l,.you .l{font-size:18px;color:var(--ink);font-weight:600;display:flex;flex-direction:column;line-height:1.2}
 .ln small,.you small{font-size:14.5px;font-weight:400;color:var(--mute);margin-top:2px}
@@ -52,6 +53,7 @@ hr{border:0;border-top:2px solid var(--line);margin:0 0 10px}
 <div class="stage" id="stage">
   <div class="hdr"><p class="label">OUR GOAL</p>
   <h1>65% of the total Motor listings</h1></div>
+  <p class="tot"><b>37,755</b> motor listings on Flipp<span>65% of the NZ market</span></p>
   <div class="cards" id="cards"></div>
 </div>
 <script>{
@@ -63,7 +65,7 @@ const KEY="flipp-enquiry-cars";
 const q=new URLSearchParams(location.search).get("cars");
 let cars=0;try{cars=+localStorage.getItem(KEY)}catch(e){}if(!(cars>0))cars=BLANK?0:(+q||300);
 const C=document.getElementById("cards");
-C.innerHTML=S.map((s,i)=>`<div class="c${s.on?" on":""}"><h2>${s.n}</h2><div class="ln"><span class="l">Visitors in month 1</span><b>${f(s.v)}</b></div><div class="ln"><span class="l">Total enquiries<small>Conversion rate: 3% of traffic</small></span><b>${f(s.v*0.03)}</b></div><div class="ln"><span class="l">Motor enquiries<small>Our aim: 37% of all enquiries</small></span><b>${f(s.e)}</b></div><div class="ln"><span class="l">Motor listings on Flipp<small>65% of the NZ market</small></span><b>${f(TOTAL)}</b></div><div class="ln"><span class="l">Your cars<small id="p${i}"></small></span>${s.on?'<input id="cars" type="number" min="0" step="1" inputmode="numeric" aria-label="Your total cars">':`<b id="cv${i}"></b>`}</div><div class="you"><span class="l">Your enquiries<small>a month, same share as your cars</small></span><b id="y${i}"></b></div></div>`).join("");
+C.innerHTML=S.map((s,i)=>`<div class="c${s.on?" on":""}"><h2>${s.n}</h2><div class="ln"><span class="l">Visitors in month 1</span><b>${f(s.v)}</b></div><div class="ln"><span class="l">Total enquiries<small>Conversion rate: 3% of traffic</small></span><b>${f(s.v*0.03)}</b></div><div class="ln"><span class="l">Motor enquiries<small>Our aim: 37% of all enquiries</small></span><b>${f(s.e)}</b></div><div class="ln"><span class="l">Your cars<small id="p${i}"></small></span>${s.on?'<input id="cars" type="number" min="0" step="1" inputmode="numeric" aria-label="Your total cars">':`<b id="cv${i}"></b>`}</div><div class="you"><span class="l">Your enquiries<small>a month, same share as your cars</small></span><b id="y${i}"></b></div></div>`).join("");
 function render(){const c=Math.max(0,Math.round(+inp.value||0));
   const pc=c/TOTAL*100,ps=(pc>0&&pc<0.1?pc.toFixed(2):pc.toFixed(1))+"% of the listings";
   S.forEach((s,i)=>{document.getElementById("p"+i).textContent=ps;const v=document.getElementById("cv"+i);if(v)v.textContent=f(c);document.getElementById("y"+i).textContent=f(c/TOTAL*s.e)});

@@ -27,6 +27,7 @@
   #bar button.full:hover { background: #3a7cff; }
   #count { min-width: 56px; text-align: center; opacity: .85; font-variant-numeric: tabular-nums; }
   #uline { display: none !important; position: absolute; left: 0; right: 0; top: 19.6%; height: .5%; background: #0074fd; z-index: 4; pointer-events: none; }
+  #wm { position: absolute; left: 83.125%; top: 6.79%; width: 12.361%; height: 6.42%; object-fit: contain; z-index: 4; pointer-events: none; }
   #logo { position: absolute; left: 47.27%; top: 90.99%; width: 3.611%; height: 5.679%; object-fit: contain; z-index: 4; pointer-events: none; }
   .live { position: absolute; top: 10px; right: 10px; z-index: 5; font-size: 12px; font-weight: 600;
     color: #0074fd; background: #eaf2ff; padding: 4px 10px; border-radius: 999px; pointer-events: none;
@@ -37,12 +38,13 @@
 <div id="stage">
   <div class="slide" data-cover><img src="s0.jpg" alt="Flipp" style="object-fit:cover"></div>
   <div class="slide" data-cover><img src="s1.jpg" alt="Flipp: New Zealand's new marketplace"></div>
-  <div class="slide" data-live><iframe src="../enquiries.html?v=15" title="Our goal"></iframe></div>
-  <div class="slide"><iframe src="pricing.html?v=9" title="Pricing"></iframe></div>
-  <div class="slide" data-live><iframe src="../?v=27&amp;n=c#fit" title="Yards calculator"></iframe></div>
-  <div class="slide" data-live><iframe src="../cost.html?v=20" title="Cost per enquiry"></iframe></div>
-  <div class="slide"><iframe src="verified.html?v=12" title="Verified buyers"></iframe></div>
+  <div class="slide" data-live><iframe src="../enquiries.html?v=16" title="Our goal"></iframe></div>
+  <div class="slide"><iframe src="pricing.html?v=10" title="Pricing"></iframe></div>
+  <div class="slide" data-live><iframe src="../?v=28&amp;n=c#fit" title="Yards calculator"></iframe></div>
+  <div class="slide" data-live><iframe src="../cost.html?v=21" title="Cost per enquiry"></iframe></div>
+  <div class="slide"><iframe src="verified.html?v=13" title="Verified buyers"></iframe></div>
   <img id="logo" src="logo.png" alt="">
+  <img id="wm" src="wordmark-white.png" alt="">
   <div id="uline"></div>
 </div>
 <div id="bar">
@@ -73,6 +75,7 @@
     const lg = document.getElementById('logo');
     lg.style.display = slides[i].hasAttribute('data-cover') ? 'none' : '';
     document.getElementById('uline').style.display = lg.style.display;
+    document.getElementById('wm').style.display = lg.style.display;
     lg.src = slides[i].hasAttribute('data-dark') ? 'logo-white.png' : 'logo.png';
     history.replaceState(null, '', '#' + (i + 1));
     if (!slides[i].hasAttribute('data-live')) window.focus();

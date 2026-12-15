@@ -7,36 +7,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #0066ff; }
-  body { font-family: "DM Sans", Arial, sans-serif; color: #fff; }
-  .stage { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; transform-origin: 0 0; background: #0066ff; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; }
+  body { font-family: "DM Sans", Arial, sans-serif; color: #0b0b0f; }
+  .stage { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; transform-origin: 0 0; background: #fff; }
   .a { position: absolute; margin: 0; }
-  .label { left: 65px; top: 59px; font-size: 17px; font-weight: 700; letter-spacing: .3em; color: #dce7ff; }
+  .label { left: 65px; top: 59px; font-size: 17px; font-weight: 700; letter-spacing: .3em; color: #0066ff; }
   h1.a { left: 65px; top: 97px; width: 700px; font-size: 48px; line-height: 1.17; font-weight: 600; letter-spacing: -.01em; }
-  .intro { left: 65px; top: 254px; width: 650px; font-size: 21px; line-height: 1.4; color: #dce7ff; }
-  .ic { position: absolute; left: 65px; width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.16);
+  .intro { left: 65px; top: 254px; width: 650px; font-size: 21px; line-height: 1.4; color: #55555f; }
+  .ic { position: absolute; left: 65px; width: 54px; height: 54px; border-radius: 50%; background: #0066ff;
         display: flex; align-items: center; justify-content: center; }
   .ic img { width: 28px; height: 28px; }
   .it, .pt { margin: 0; }
-  .it { position: absolute; left: 140px; width: 590px; font-size: 21px; line-height: 1.25; color: #dce7ff; }
-  .it b { color: #fff; font-weight: 600; }
+  .it { position: absolute; left: 140px; width: 590px; font-size: 21px; line-height: 1.25; color: #55555f; }
+  .it b { color: #0b0b0f; font-weight: 600; }
   .card { left: 794px; top: 108px; width: 583px; height: 405px; background: #0b0b0f; border-radius: 22px;
-          box-shadow: 0 18px 50px rgba(0,20,80,.35); }
+          box-shadow: 0 10px 30px rgba(0,0,0,.12); }
   .k { left: 837px; top: 146px; font-size: 16px; font-weight: 700; letter-spacing: .3em; color: #a0a0aa; }
   .car { left: 837px; top: 176px; font-size: 19.5px; color: #a0a0aa; }
   .badge { left: 1210px; top: 143px; width: 124px; height: 39px; border-radius: 99px; background: #0d2a1a; border: 2px solid #1f7a45;
            box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #3ddc84; font-size: 16.5px; font-weight: 600; }
-  .name { left: 837px; top: 230px; font-size: 36px; font-weight: 700; }
+  .name { left: 837px; top: 230px; font-size: 36px; font-weight: 700; color: #fff; }
   .rk { left: 837px; font-size: 18px; color: #a0a0aa; }
-  .rv { left: 945px; font-size: 18px; }
+  .rv { left: 945px; font-size: 18px; color: #fff; }
   .ok { left: 1215px; font-size: 16.5px; color: #3ddc84; font-weight: 600; }
   .quote { left: 837px; top: 405px; width: 497px; height: 76px; box-sizing: border-box; padding: 12px 22px; background: #16161c;
            border: 1.5px solid #2a2a33; border-radius: 12px; font-size: 18px; line-height: 1.25; font-style: italic; color: #d8d8e0; }
-  .cap { left: 794px; top: 524px; width: 583px; text-align: right; font-size: 15px; color: #dce7ff; }
+  .cap { left: 794px; top: 524px; width: 583px; text-align: right; font-size: 15px; color: #55555f; }
   .pts { position: absolute; left: 794px; top: 588px; width: 583px; display: grid; gap: 18px; }
-  .pt { position: relative; padding-left: 22px; box-sizing: border-box; font-size: 17.25px; line-height: 1.2; color: #dce7ff; }
-  .pt::before { content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 5px; border-radius: 3px; background: #fff; }
-  .pt b { color: #fff; font-weight: 600; margin-right: 6px; }
+  .pt { position: relative; padding-left: 22px; box-sizing: border-box; font-size: 17.25px; line-height: 1.2; color: #55555f; }
+  .pt::before { content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 5px; border-radius: 3px; background: url(bar.png) center / 100% 100%; }
+  .pt b { color: #0b0b0f; font-weight: 600; margin-right: 6px; }
 </style>
 </head><body>
 <div class="stage" id="stage">
@@ -44,7 +44,7 @@
   <h1 class="a">Every enquiry is a real, contactable person</h1>
   <p class="a intro">Before anyone can send an enquiry on Flipp, we check who they are. So your team spends its time on serious buyers, not on chasing usernames.</p>
 
-  <div class="ic" style="top:373px"><img src="ic1.png" alt=""></div>
+  <div class="ic" style="top:373px"><img src="ic1.png?v=2" alt=""></div>
   <p class="it" style="top:387px"><b>Real name</b> &nbsp;·&nbsp; No anonymous usernames</p>
   <div class="ic" style="top:450px"><img src="ic2.png" alt=""></div>
   <p class="it" style="top:465px"><b>Mobile confirmed</b> &nbsp;·&nbsp; by a text code before they can enquire</p>

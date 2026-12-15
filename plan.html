@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en-NZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Flipp Motors: the plan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b12;--mute:#55555f;--blue:#0066ff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff}
+body{font-family:"DM Sans",Arial,sans-serif;color:var(--ink)}
+.stage{width:1440px;height:810px;padding:64px 96px 40px;transform-origin:0 0;position:absolute;left:0;top:0}
+.label{font-size:20px;font-weight:700;letter-spacing:.3em;color:var(--blue);margin:0}
+h1{font-size:54px;font-weight:700;letter-spacing:-.01em;margin:16px 0 14px;line-height:1.08}
+.sub{font-size:22px;color:var(--mute);margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.carsbox{display:inline-flex;align-items:center;gap:10px;background:#eaf2ff;border-radius:14px;padding:6px 8px 6px 16px;color:var(--blue);font-weight:700}
+.carsbox input{font:inherit;font-size:24px;font-weight:700;color:var(--ink);width:110px;text-align:center;border:2px solid var(--blue);border-radius:10px;padding:3px 6px;background:#fff}
+.carsbox input:focus{outline:3px solid #9cc2ff}
+.steps{display:grid;grid-template-columns:1.2fr 40px 1fr 40px 1fr 40px 1fr;margin-top:96px;align-items:start}
+.arrow{font-size:34px;color:#a0a0aa;text-align:center;margin-top:84px}
+.box{border-radius:22px;color:#fff;padding:30px 28px;height:228px}
+.s1{background:#0a3d99}.s2{background:#0050d0}.s3{background:#0066ff}.s4{background:#ec1174}
+.box .k{font-size:15px;font-weight:700;letter-spacing:.3em;margin:0}
+.box .n{font-size:60px;font-weight:700;letter-spacing:-.01em;line-height:1;margin:18px 0 16px;font-variant-numeric:tabular-nums}
+.box .t{font-size:24px;font-weight:700;margin:0;line-height:1.15}
+.d{font-size:21px;line-height:1.45;color:#222228;margin:22px 4px 0}
+</style></head><body>
+<div class="stage" id="stage">
+  <p class="label">OUR PLAN</p>
+  <h1>From 1 million visits to your <span id="h"></span> enquiries</h1>
+  <p class="sub">The on-plan month for your <label class="carsbox"><input id="cars" type="number" min="0" step="1" inputmode="numeric" aria-label="Your total cars"> cars</label> in four steps.</p>
+  <div class="steps">
+    <div><div class="box s1"><p class="k">STEP 1</p><p class="n">1,000,000</p><p class="t">visits in month 1</p></div><p class="d">Our expected reach from the launch marketing campaign.</p></div>
+    <div class="arrow">→</div>
+    <div><div class="box s2"><p class="k">STEP 2</p><p class="n">30,000</p><p class="t">enquiries across Flipp</p></div><p class="d">3 in every 100 visitors send an enquiry.</p></div>
+    <div class="arrow">→</div>
+    <div><div class="box s3"><p class="k">STEP 3</p><p class="n">11,100</p><p class="t">for motors</p></div><p class="d">We're aiming for motors to get 37% of all enquiries.</p></div>
+    <div class="arrow">→</div>
+    <div><div class="box s4"><p class="k">STEP 4</p><p class="n" id="n4"></p><p class="t" id="who"></p></div><p class="d" id="d4"></p></div>
+  </div>
+</div>
+<script>{
+const TOTAL=37755,MOT=11100,KEY="flipp-enquiry-cars";
+const P=new URLSearchParams(location.search),NAME=P.get("name");
+const f=n=>Math.round(n).toLocaleString("en-NZ");
+const inp=document.getElementById("cars");
+const get=()=>+(localStorage.getItem(KEY)||P.get("cars")||300);
+let last=null;
+function render(c){c=Math.max(0,Math.round(+c||0));const pc=c/TOTAL*100,ps=(pc>0&&pc<0.1?pc.toFixed(2):pc.toFixed(1))+"%",e=f(c/TOTAL*MOT);
+  document.getElementById("h").textContent=e;document.getElementById("n4").textContent=e;
+  document.getElementById("who").textContent=NAME?"for "+NAME:"for you";
+  document.getElementById("d4").textContent=`Your ${f(c)} cars are ${ps} of the cars on Flipp. ${ps} of 11,100 is ${e} enquiries, which is what we aim for in month 1.`;
+  last=c}
+inp.value=get();render(inp.value);
+inp.addEventListener("input",()=>{render(inp.value);try{localStorage.setItem(KEY,last)}catch(e){}});
+// pick up a number typed on the goal slide
+const sync=()=>{const c=get();if(c!==last&&document.activeElement!==inp){inp.value=c;render(c)}};
+addEventListener("storage",sync);addEventListener("focus",sync);document.addEventListener("visibilitychange",sync);setInterval(sync,700);
+const st=document.getElementById("stage");
+function fit(){const z=Math.min(innerWidth/1440,innerHeight/810);st.style.transform=`scale(${z})`;st.style.left=Math.max(0,(innerWidth-1440*z)/2)+"px";st.style.top=Math.max(0,(innerHeight-810*z)/2)+"px"}
+addEventListener("resize",fit);fit();
+}</script>
+</body></html>

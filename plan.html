@@ -41,7 +41,7 @@ const TOTAL=37755,MOT=11100,KEY="flipp-enquiry-cars";
 const P=new URLSearchParams(location.search),NAME=P.get("name");
 const f=n=>Math.round(n).toLocaleString("en-NZ");
 const inp=document.getElementById("cars");
-const get=()=>+(localStorage.getItem(KEY)||P.get("cars")||300);
+const get=()=>{let v=0;try{v=+localStorage.getItem(KEY)}catch(e){}return v>0?v:(+P.get("cars")||300)};
 let last=null;
 function render(c){c=Math.max(0,Math.round(+c||0));const pc=c/TOTAL*100,ps=(pc>0&&pc<0.1?pc.toFixed(2):pc.toFixed(1))+"%",e=f(c/TOTAL*MOT);
   document.getElementById("h").textContent=e;document.getElementById("n4").textContent=e;
@@ -49,7 +49,7 @@ function render(c){c=Math.max(0,Math.round(+c||0));const pc=c/TOTAL*100,ps=(pc>0
   document.getElementById("d4").textContent=`Your ${f(c)} cars are ${ps} of the cars on Flipp. ${ps} of 11,100 is ${e} enquiries, which is what we aim for in month 1.`;
   last=c}
 inp.value=get();render(inp.value);
-inp.addEventListener("input",()=>{render(inp.value);try{localStorage.setItem(KEY,last)}catch(e){}});
+inp.addEventListener("input",()=>{render(inp.value);if(last>0)try{localStorage.setItem(KEY,last)}catch(e){}});
 // pick up a number typed on the goal slide
 const sync=()=>{const c=get();if(c!==last&&document.activeElement!==inp){inp.value=c;render(c)}};
 addEventListener("storage",sync);addEventListener("focus",sync);document.addEventListener("visibilitychange",sync);setInterval(sync,700);

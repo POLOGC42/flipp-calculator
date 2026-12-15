@@ -43,14 +43,14 @@ const S=[{n:"Soft launch",v:500000,e:5550},{n:"On plan",v:1000000,e:11100,on:1},
 const f=n=>Math.round(n).toLocaleString("en-NZ");
 const KEY="flipp-enquiry-cars";
 const q=new URLSearchParams(location.search).get("cars");
-let cars=+(localStorage.getItem(KEY)||q||300);
+let cars=0;try{cars=+localStorage.getItem(KEY)}catch(e){}if(!(cars>0))cars=+q||300;
 const inp=document.getElementById("cars");inp.value=cars;
 const C=document.getElementById("cards");
 C.innerHTML=S.map((s,i)=>`<div class="c${s.on?" on":""}"><h2>${s.n}</h2><p class="k">Visitors in month 1</p><p class="big">${f(s.v)}</p><hr><p class="k">Motors enquiries across NZ</p><p class="mid">${f(s.e)}</p><hr><p class="k" id="f${i}"></p><div class="you"><b id="y${i}"></b><span>enquiries a month</span></div></div>`).join("");
 function render(){const c=Math.max(0,Math.round(+inp.value||0));
   const pc=c/TOTAL*100;document.getElementById("pct").textContent=(pc>0&&pc<0.1?pc.toFixed(2):pc.toFixed(1))+"%";
   S.forEach((s,i)=>{document.getElementById("f"+i).textContent=`For your ${f(c)} cars`;document.getElementById("y"+i).textContent=f(c/TOTAL*s.e)});
-  try{localStorage.setItem(KEY,c)}catch(e){}}
+  if(c>0)try{localStorage.setItem(KEY,c)}catch(e){}}
 inp.addEventListener("input",render);render();
 const sync=()=>{const c=+(localStorage.getItem(KEY)||0);if(c&&c!==+inp.value&&document.activeElement!==inp){inp.value=c;render()}};
 addEventListener("storage",sync);addEventListener("focus",sync);document.addEventListener("visibilitychange",sync);setInterval(sync,700);

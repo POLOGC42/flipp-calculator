@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Flipp Commercial for agencies</title>
+<script>try{Object.keys(localStorage).filter(k=>k.startsWith("flipp-commercial-")).forEach(k=>localStorage.removeItem(k))}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0c10; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  #stage { position: absolute; left: 50%; top: calc(50% - 34px); background: #fff;
+    transform: translate(-50%, -50%); box-shadow: 0 10px 40px rgba(0,0,0,.4); overflow: hidden; }
+  .slide { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity .25s; }
+  .slide.on { visibility: visible; opacity: 1; }
+  .slide img { width: 100%; height: 100%; display: block; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+  .slide iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+  #bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+    display: flex; gap: 6px; align-items: center; padding: 6px; border-radius: 999px;
+    background: rgba(20,22,28,.82); color: #fff; font-size: 14px; z-index: 10;
+    transition: opacity .4s; backdrop-filter: blur(6px); }
+  #bar.hide { opacity: 0; pointer-events: none; }
+  #bar button { background: transparent; border: 0; color: #fff; font: inherit; cursor: pointer;
+    padding: 8px 14px; border-radius: 999px; }
+  #bar button:hover { background: rgba(255,255,255,.14); }
+  #bar button.full { background: #0074fd; font-weight: 600; }
+  #bar button.full:hover { background: #3a7cff; }
+  #count { min-width: 56px; text-align: center; opacity: .85; font-variant-numeric: tabular-nums; }
+  #uline { display: none !important; position: absolute; left: 0; right: 0; top: 19.6%; height: .5%; background: #0074fd; z-index: 4; pointer-events: none; }
+  #wm { position: absolute; left: 82.29%; top: 6.27%; width: 13.194%; height: 10.32%; z-index: 4; pointer-events: none; display: flex; flex-direction: column; align-items: center; }
+  #wm img { width: 100%; display: block; }
+  #wm span { color: #fff; font-family: "DM Sans", Arial, sans-serif; font-weight: 600; line-height: 1; white-space: nowrap; margin-top: 4%; }
+  #logo { position: absolute; left: 47.541%; top: 91.416%; width: 3.069%; height: 4.827%; object-fit: contain; z-index: 4; pointer-events: none; }
+  .live { position: absolute; top: 10px; right: 10px; z-index: 5; font-size: 12px; font-weight: 600;
+    color: #0074fd; background: #eaf2ff; padding: 4px 10px; border-radius: 999px; pointer-events: none;
+    letter-spacing: .02em; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="slide" data-cover><img src="../gazley/s0.jpg" alt="Flipp" style="object-fit:cover"></div>
+  <div class="slide" data-cover><img src="s1.jpg" alt="Flipp Commercial"></div>
+  <div class="slide"><iframe src="who.html?v=1" title="Who we are"></iframe></div>
+  <div class="slide"><iframe src="proposition.html?v=1" title="Our proposition"></iframe></div>
+  <div class="slide" data-live><iframe src="goal.html?v=1" title="Our goal"></iframe></div>
+  <div class="slide"><iframe src="pricing.html?v=1" title="Pricing"></iframe></div>
+  <div class="slide" data-live><iframe src="price.html?v=1" title="Your price"></iframe></div>
+  <div class="slide" data-live><iframe src="cost.html?v=1" title="Cost per enquiry"></iframe></div>
+  <div class="slide"><iframe src="verified.html?v=1" title="Verified"></iframe></div>
+  <img id="logo" src="../gazley/logo2.png" alt="">
+  <div id="wm"><img src="wm-flipp.png" alt=""><span>Commercial</span></div>
+  <div id="uline"></div>
+</div>
+<div id="bar">
+  <button id="prev" aria-label="Previous slide">&#8592;</button>
+  <span id="count">1 / 9</span>
+  <button id="next" aria-label="Next slide">&#8594;</button>
+  <button id="full" class="full">Full screen</button>
+</div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  const bar = document.getElementById('bar');
+  const count = document.getElementById('count');
+  const fullBtn = document.getElementById('full');
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+
+  function fit() {
+    const r = 16 / 9, w = innerWidth, h = innerHeight - (isFull() ? 0 : 68);
+    let sw = w, sh = w / r;
+    if (sh > h) { sh = h; sw = h * r; }
+    stage.style.width = sw + 'px';
+    stage.style.height = sh + 'px';
+    document.querySelector('#wm span').style.fontSize = (sw * 0.0152) + 'px';
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    const lg = document.getElementById('logo');
+    lg.style.display = slides[i].hasAttribute('data-cover') ? 'none' : '';
+    document.getElementById('uline').style.display = lg.style.display;
+    document.getElementById('wm').style.display = lg.style.display;
+    lg.src = slides[i].hasAttribute('data-dark') ? '../gazley/logo-white.png' : '../gazley/logo2.png';
+    history.replaceState(null, '', '#' + (i + 1));
+    if (!slides[i].hasAttribute('data-live')) window.focus();
+  }
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('next').onclick = () => show(i + 1);
+
+  function isFull() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function toggleFull() {
+    if (isFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen).call(el); }
+  }
+  fullBtn.onclick = toggleFull;
+  function syncFull() { fullBtn.textContent = isFull() ? 'Exit full screen' : 'Full screen'; }
+  document.addEventListener('fullscreenchange', () => { syncFull(); fit(); });
+  document.addEventListener('fullscreenchange', () => { stage.style.top = isFull() ? '50%' : 'calc(50% - 34px)'; });
+  document.addEventListener('webkitfullscreenchange', () => { syncFull(); fit(); stage.style.top = isFull() ? '50%' : 'calc(50% - 34px)'; });
+
+  addEventListener('message', e => { const k = e.data && e.data.flippKey; if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') show(i + 1); else if (k === 'ArrowLeft' || k === 'PageUp') show(i - 1); });
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') toggleFull();
+  });
+  // click a picture slide to go forward (live slides take clicks for typing)
+  slides.forEach(s => { if (!s.hasAttribute('data-live')) s.addEventListener('click', () => show(i + 1)); });
+  // swipe on phones and tablets
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 60) show(i + (dx < 0 ? 1 : -1));
+  });
+  // hide the bar when the mouse is still in full screen
+  let t;
+  function wake() { bar.classList.remove('hide'); clearTimeout(t); t = setTimeout(() => { if (isFull()) bar.classList.add('hide'); }, 2500); }
+  addEventListener('mousemove', wake); addEventListener('keydown', wake);
+  document.addEventListener('fullscreenchange', wake);
+
+  addEventListener('resize', fit);
+  fit(); show(i);
+</script>
+</body>
+</html>

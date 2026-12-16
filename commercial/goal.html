@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-NZ"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Our goal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b12;--mute:#55555f;--card:#f3f3f5;--blue:#0074fd;--line:#d9dbe3;--red:#e8232a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff}
+body{font-family:"DM Sans",Arial,sans-serif;color:var(--ink)}
+.stage{position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0;background:#fff}
+.band{position:absolute;left:0;top:0;width:1440px;height:163px;background:var(--blue)}
+.label{position:absolute;left:65px;top:56px;margin:0;font-size:17px;line-height:1.2;font-weight:700;letter-spacing:.3em;color:#fff}
+h1{position:absolute;left:65px;top:86px;margin:0;color:#fff;white-space:nowrap;font-size:48px;line-height:1.17;font-weight:600;letter-spacing:-.01em}
+.a{position:absolute;margin:0}
+input{font:inherit}
+input[type=number]{-moz-appearance:textfield}
+.tot{left:65px;top:194px;height:48px;padding:0 22px;background:#e6f1ff;border:2px solid var(--blue);border-radius:12px;display:flex;align-items:center;gap:12px;font-size:22px;font-weight:600;white-space:nowrap}
+.tot b{color:var(--blue);font-size:30px}
+.cards{left:65px;top:258px;width:1310px;height:436px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.c{background:var(--card);border-radius:22px;padding:24px 30px;display:flex;flex-direction:column}
+.c.on{background:var(--blue);color:#fff}
+.c h2{font-size:28px;font-weight:600;margin:0 0 8px}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1.5px solid var(--line);min-height:64px}
+.c.on .ln{border-color:rgba(255,255,255,.3)}
+.ln .l,.you .l{font-size:18px;font-weight:600;display:flex;flex-direction:column;line-height:1.2}
+.ln small,.you small{font-size:14.5px;font-weight:400;color:var(--mute);margin-top:2px}
+.c.on .ln small,.c.on .you small{color:#dce7ff}
+.ln b{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ln input{font-size:24px;font-weight:700;width:120px;text-align:center;border:2.5px solid #fff;border-radius:10px;padding:4px 6px;background:#fff;color:var(--ink)}
+.ln input:focus{outline:3px solid #9cc2ff}
+.you{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.you b{font-size:60px;font-weight:700;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.c.on .you b{color:#fff}
+</style></head><body>
+<div class="stage" id="stage">
+<div class="band"></div>
+<p class="label">OUR GOAL</p>
+<h1>65% of the total commercial listings</h1>
+<p class="a tot"><b>21,842</b> commercial listings on Flipp at launch</p>
+<div class="a cards" id="cards"></div>
+</div>
+<script>
+const st=document.getElementById("stage");
+function fit(){const z=Math.min(innerWidth/1440,innerHeight/810);st.style.transform=`scale(${z})`;st.style.left=Math.max(0,(innerWidth-1440*z)/2)+"px";st.style.top=Math.max(0,(innerHeight-810*z)/2)+"px"}
+addEventListener("resize",fit);fit();
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(parent!==window)parent.postMessage({flippKey:e.key},"*")});
+</script>
+<script>{const K=k=>"flipp-commercial-"+k;const rd=k=>{try{const v=+localStorage.getItem(K(k));return v>0?v:0}catch(e){return 0}};const wr=(k,v)=>{try{v>0?localStorage.setItem(K(k),v):localStorage.removeItem(K(k))}catch(e){}};const f=n=>Math.round(n).toLocaleString("en-NZ"),m=n=>"$"+f(n);const TOTAL=21842,S=[{"n": "Soft launch", "v": 500000, "e": 750}, {"n": "On plan", "v": 1000000, "e": 1500, "on": 1}, {"n": "Strong launch", "v": 1500000, "e": 2250}];const C=document.getElementById("cards");C.innerHTML=S.map((s,i)=>`<div class="c${s.on?" on":""}"><h2>${s.n}</h2><div class="ln"><span class="l">Visitors in month 1</span><b>${f(s.v)}</b></div><div class="ln"><span class="l">Total enquiries<small>Conversion rate: 3% of traffic</small></span><b>${f(s.v*0.03)}</b></div><div class="ln"><span class="l">Commercial enquiries<small>Our aim: 5% of total enquiries</small></span><b>${f(s.e)}</b></div><div class="ln"><span class="l">Your listings<small id="p${i}"></small></span>${s.on?'<input id="n" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="Your live listings">':`<b id="cv${i}"></b>`}</div><div class="you"><span class="l">Your enquiries<small>a month, same share as your listings</small></span><b id="y${i}"></b></div></div>`).join("");const I=document.getElementById("n");I.value=rd("live")||"";function r(){const c=Math.max(0,Math.round(+I.value||0)),pc=c/TOTAL*100,ps=(pc>0&&pc<0.1?pc.toFixed(2):pc.toFixed(1))+"% of the listings";S.forEach((s,i)=>{document.getElementById("p"+i).textContent=ps;const v=document.getElementById("cv"+i);if(v)v.textContent=f(c);document.getElementById("y"+i).textContent=f(c/TOTAL*s.e)});wr("live",c)}I.addEventListener("input",r);r();setInterval(()=>{const c=rd("live");if(c!==(+I.value||0)&&document.activeElement!==I){I.value=c||"";r()}},700);}</script>
+</body></html>

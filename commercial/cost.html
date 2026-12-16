@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-NZ"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cost per enquiry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b12;--mute:#55555f;--card:#f3f3f5;--blue:#0074fd;--line:#d9dbe3;--red:#e8232a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff}
+body{font-family:"DM Sans",Arial,sans-serif;color:var(--ink)}
+.stage{position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0;background:#fff}
+.band{position:absolute;left:0;top:0;width:1440px;height:163px;background:var(--blue)}
+.label{position:absolute;left:65px;top:56px;margin:0;font-size:17px;line-height:1.2;font-weight:700;letter-spacing:.3em;color:#fff}
+h1{position:absolute;left:65px;top:86px;margin:0;color:#fff;white-space:nowrap;font-size:48px;line-height:1.17;font-weight:600;letter-spacing:-.01em}
+.a{position:absolute;margin:0}
+input{font:inherit}
+input[type=number]{-moz-appearance:textfield}
+.ins{left:65px;top:198px;display:flex;gap:14px;align-items:center}
+.f{display:flex;align-items:center;gap:10px;background:#eaf2ff;border-radius:12px;padding:6px 8px 6px 16px;font-size:17px;font-weight:700;color:var(--blue);white-space:nowrap}
+.f.tm{background:#ffe9f1;color:#d0105f}
+.f input{font-size:22px;font-weight:700;width:120px;text-align:center;border:2px solid var(--blue);border-radius:9px;padding:3px 6px;background:#fff;color:var(--ink)}
+.f.tm input{border-color:#ec1174}
+.note{left:65px;top:254px;font-size:15px;color:#d0105f}
+.cards{left:65px;top:286px;width:1310px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.c{background:var(--card);border-radius:16px;padding:16px 22px;height:118px}
+.c.on{background:var(--blue);color:#fff}
+.c .k{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--mute);margin:0}.c.on .k{color:#dce7ff}
+.c .v{font-size:40px;font-weight:700;letter-spacing:-.02em;margin:6px 0 2px;white-space:nowrap}
+.c .v.b{color:var(--blue)}.c.on .v{color:#fff}
+.c .s{font-size:14px;color:var(--mute);margin:0}.c.on .s{color:#dce7ff}
+.head{left:65px;top:424px;width:1310px;display:grid;grid-template-columns:2fr 1fr 1fr;font-size:14px;font-weight:700;letter-spacing:.2em;text-align:center;padding:0 22px}
+.head .pe{color:var(--blue)}
+.rows{left:65px;top:452px;width:1310px;display:grid;gap:10px}
+.r{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:center;height:50px;border:2px solid var(--blue);border-radius:10px;font-size:19px;padding:0 22px 0 0;overflow:hidden;background:#fff}
+.r .n{display:flex;align-items:center;gap:18px;height:100%}.r .n i{width:22px;height:100%}
+.r .m,.r .p{text-align:center;font-variant-numeric:tabular-nums}.r .p{font-weight:700;color:var(--blue)}
+.r.tm{border-color:#ec1174}.r.tm .p{color:#ec1174}
+.r.on{background:#eaf2ff;font-weight:700}
+.r .m input{font-size:19px;font-weight:700;width:100px;text-align:center;border:2px solid #ec1174;border-radius:8px;padding:2px 4px}
+.foot{left:65px;top:692px;width:1310px;font-size:15px;color:var(--mute)}
+</style></head><body>
+<div class="stage" id="stage">
+<div class="band"></div>
+<p class="label">COST PER ENQUIRY</p>
+<h1>What each enquiry costs you</h1>
+<div class="a ins"><label class="f tm">Competitor, a month $<input id="bill" type="number" min="0" step="1" placeholder="0" aria-label="Competitor spend a month"></label><label class="f tm">Competitor enquiries a month<input id="enq" type="number" min="0" step="1" placeholder="0" aria-label="Competitor enquiries a month"></label><label class="f">Flipp, a month $<input id="flipp" type="number" min="0" step="1" placeholder="0" aria-label="Flipp a month"></label><label class="f">Your live listings<input id="live" type="number" min="0" step="1" placeholder="0" aria-label="Your live listings"></label></div>
+<p class="a note">Competitor enquiries only, not your website, Facebook, phone or walk-ins.</p>
+<div class="a cards"><div class="c"><p class="k">COMPETITOR, A MONTH</p><p class="v" id="cTM">$0</p><p class="s">What you spend now</p></div><div class="c on"><p class="k">FLIPP, A MONTH</p><p class="v" id="cFL">$0</p><p class="s">From the calculator</p></div><div class="c"><p class="k">PER ENQUIRY, ON PLAN</p><p class="v b" id="cPE">–</p><p class="s" id="cPEs">Flipp against the competitor</p></div><div class="c on" id="svc"><p class="k" id="svK">YOU SAVE A YEAR</p><p class="v" id="svY">$0</p><p class="s" id="svM">$0 a month</p></div></div>
+<div class="a head"><span></span><span>ENQUIRIES A MONTH</span><span class="pe">PER ENQUIRY</span></div>
+<div class="a rows"><div class="r tm"><span class="n"><i style="background:#ec1174"></i>Competitor, last month</span><span class="m" id="e0">–</span><span class="p" id="p0">–</span></div><div class="r"><span class="n"><i style="background:#99c2ff"></i>Flipp month 1, soft launch</span><span class="m" id="e1">–</span><span class="p" id="p1">–</span></div><div class="r on"><span class="n"><i style="background:#0074fd"></i>Flipp month 1, on plan</span><span class="m" id="e2">–</span><span class="p" id="p2">–</span></div><div class="r"><span class="n"><i style="background:#0a3d99"></i>Flipp month 1, strong launch</span><span class="m" id="e3">–</span><span class="p" id="p3">–</span></div></div>
+<p class="a foot">Flipp enquiries: your share of the 21,842 listings at launch, times the commercial enquiries in each scenario. Every Flipp enquiry is a verified tenant or buyer.</p>
+</div>
+<script>
+const st=document.getElementById("stage");
+function fit(){const z=Math.min(innerWidth/1440,innerHeight/810);st.style.transform=`scale(${z})`;st.style.left=Math.max(0,(innerWidth-1440*z)/2)+"px";st.style.top=Math.max(0,(innerHeight-810*z)/2)+"px"}
+addEventListener("resize",fit);fit();
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(parent!==window)parent.postMessage({flippKey:e.key},"*")});
+</script>
+<script>{const K=k=>"flipp-commercial-"+k;const rd=k=>{try{const v=+localStorage.getItem(K(k));return v>0?v:0}catch(e){return 0}};const wr=(k,v)=>{try{v>0?localStorage.setItem(K(k),v):localStorage.removeItem(K(k))}catch(e){}};const f=n=>Math.round(n).toLocaleString("en-NZ"),m=n=>"$"+f(n);const TOTAL=21842,SC=[750, 1500, 2250];const $=i=>document.getElementById(i),ids=["bill","enq","flipp","live"];ids.forEach(i=>{$(i).value=rd(i)||""});function r(){const v=i=>Math.max(0,Math.round(+$(i).value||0)),bill=v("bill"),enq=v("enq"),fl=v("flipp"),live=v("live");$("cTM").textContent=m(bill);$("cFL").textContent=m(fl);const s=bill-fl;$("svK").textContent=s>=0?"YOU SAVE A YEAR":"FLIPP COSTS MORE, A YEAR";$("svc").classList.toggle("on",s>=0);$("svY").textContent=m(Math.abs(s)*12);$("svM").textContent=m(Math.abs(s))+" a month";$("e0").textContent=enq?f(enq):"–";$("p0").textContent=enq&&bill?m(bill/enq):"–";let pe=0;SC.forEach((x,i)=>{const e=live/TOTAL*x;$("e"+(i+1)).textContent=live?f(e):"–";const p=e>=0.5&&fl?fl/e:0;$("p"+(i+1)).textContent=p?m(p):"–";if(i===1)pe=p});$("cPE").textContent=pe?m(pe):"–";$("cPEs").textContent=pe&&enq&&bill?`vs ${m(bill/enq)} with the competitor`:"Flipp against the competitor";ids.forEach(i=>wr(i,v(i)))}ids.forEach(i=>$(i).addEventListener("input",r));r();setInterval(()=>{let ch=0;ids.forEach(i=>{const x=rd(i);if(x!==(+$(i).value||0)&&document.activeElement!==$(i)){$(i).value=x||"";ch=1}});if(ch)r()},700);}</script>
+</body></html>

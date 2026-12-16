@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-NZ"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Our proposition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b12;--mute:#55555f;--card:#f3f3f5;--blue:#0074fd;--line:#d9dbe3;--red:#e8232a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff}
+body{font-family:"DM Sans",Arial,sans-serif;color:var(--ink)}
+.stage{position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0;background:#fff}
+.band{position:absolute;left:0;top:0;width:1440px;height:163px;background:var(--blue)}
+.label{position:absolute;left:65px;top:56px;margin:0;font-size:17px;line-height:1.2;font-weight:700;letter-spacing:.3em;color:#fff}
+h1{position:absolute;left:65px;top:86px;margin:0;color:#fff;white-space:nowrap;font-size:48px;line-height:1.17;font-weight:600;letter-spacing:-.01em}
+.a{position:absolute;margin:0}
+input{font:inherit}
+input[type=number]{-moz-appearance:textfield}
+.tbl{left:65px;top:206px;width:1310px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:200px 1fr 1fr;gap:14px;align-items:stretch}
+.hd p{margin:0;font-size:17px;font-weight:700;letter-spacing:.25em;padding:0 0 0 22px}
+.topic{margin:0;display:flex;align-items:center;font-size:19px;font-weight:700}
+.cell{height:76px;border-radius:14px;display:flex;align-items:center;gap:16px;padding:0 22px;font-size:19px;line-height:1.25}
+.cell i{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.bad{background:#fff;border:2px solid var(--red);color:#33333d}.bad i{background:var(--red)}
+.good{background:#e6f1ff;border:2px solid var(--blue);color:#0b0b0f;font-weight:600}.good i{background:var(--blue)}
+.offer{left:65px;top:618px;width:1310px;height:84px;border-radius:16px;background:var(--blue);color:#fff;display:flex;align-items:center;gap:22px;padding:0 30px}
+.offer .k{font-size:16px;font-weight:700;letter-spacing:.25em;white-space:nowrap}
+.offer .v{font-size:24px;font-weight:700}
+.offer .s{font-size:18px;color:#dce7ff;margin-left:auto;white-space:nowrap}
+</style></head><body>
+<div class="stage" id="stage">
+<div class="band"></div>
+<p class="label">OUR PROPOSITION</p>
+<h1>A fairer deal for property managers</h1>
+<div class="a tbl"><div class="row hd"><span></span><p style="color:#e8232a">COMPETITOR</p><p style="color:#0074fd">FLIPP</p></div><div class="row"><p class="topic">Price</p><div class="cell bad"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></i>Expensive listing packages</div><div class="cell good"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i>One fair price: $75 a rental, fully branded</div></div><div class="row"><p class="topic">Price rises</p><div class="cell bad"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></i>Prices go up every year</div><div class="cell good"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i>Fair prices that stay fair. No hikes just because we can</div></div><div class="row"><p class="topic">Tenants</p><div class="cell bad"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></i>Anonymous usernames and no-shows</div><div class="cell good"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i>Every tenant verified: real name, mobile and email</div></div><div class="row"><p class="topic">Who you deal with</p><div class="cell bad"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></i>Overseas owned, slow to answer</div><div class="cell good"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i>Kiwi owned, with a Kiwi team that answers fast</div></div></div>
+<div class="a offer"><span class="k">FOUNDING PARTNERS</span><span class="v">First 3 months free from launch day</span><span class="s">Launching 1 May 2027 · No lock-in</span></div>
+</div>
+<script>
+const st=document.getElementById("stage");
+function fit(){const z=Math.min(innerWidth/1440,innerHeight/810);st.style.transform=`scale(${z})`;st.style.left=Math.max(0,(innerWidth-1440*z)/2)+"px";st.style.top=Math.max(0,(innerHeight-810*z)/2)+"px"}
+addEventListener("resize",fit);fit();
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(parent!==window)parent.postMessage({flippKey:e.key},"*")});
+</script>
+
+</body></html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-NZ"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your price</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b12;--mute:#55555f;--card:#f3f3f5;--blue:#0074fd;--line:#d9dbe3;--red:#e8232a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff}
+body{font-family:"DM Sans",Arial,sans-serif;color:var(--ink)}
+.stage{position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0;background:#fff}
+.band{position:absolute;left:0;top:0;width:1440px;height:163px;background:var(--blue)}
+.label{position:absolute;left:65px;top:56px;margin:0;font-size:17px;line-height:1.2;font-weight:700;letter-spacing:.3em;color:#fff}
+h1{position:absolute;left:65px;top:86px;margin:0;color:#fff;white-space:nowrap;font-size:48px;line-height:1.17;font-weight:600;letter-spacing:-.01em}
+.a{position:absolute;margin:0}
+input{font:inherit}
+input[type=number]{-moz-appearance:textfield}
+.ins{left:65px;top:206px;width:680px;display:grid;gap:14px}
+.f{display:flex;justify-content:space-between;align-items:center;gap:18px;background:var(--card);border-radius:16px;padding:16px 22px}
+.f .l{font-size:21px;font-weight:700;line-height:1.2;display:flex;flex-direction:column}
+.f .l small{font-size:15px;font-weight:400;color:var(--mute);margin-top:3px}
+.f input{font-size:28px;font-weight:700;width:150px;text-align:center;border:2.5px solid var(--blue);border-radius:12px;padding:6px 8px;background:#fff;color:var(--ink)}
+.f.tm input{border-color:var(--red)}
+.f input:focus{outline:3px solid #9cc2ff}
+.hint{font-size:16px;color:var(--mute);margin:2px 4px 0;line-height:1.35}
+.out{left:795px;top:206px;width:580px;height:496px;border-radius:22px;background:#0b0c10;color:#fff;padding:30px 36px;display:flex;flex-direction:column}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;letter-spacing:.15em;border-radius:99px;padding:5px 12px;margin:0}
+.fl .tag{background:var(--blue)}.cp .tag{background:#ec1174}
+.out .v{font-size:66px;font-weight:700;letter-spacing:-.02em;line-height:1;margin:10px 0 4px}
+.fl .v{color:#fff}.cp .v{color:#ff4f9a;font-size:44px}
+.out .s{font-size:15px;color:#a9adbd;margin:0}
+.out hr{border:0;border-top:1.5px solid #2a2d38;margin:20px 0}
+.bars{display:grid;gap:8px;margin-top:16px}
+.bar{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:10px;font-size:13px;color:#a9adbd}
+.bar i{display:block;height:12px;border-radius:99px;min-width:4px;transition:width .3s}
+.sv{display:grid;grid-template-columns:1fr 1fr;margin-top:auto}
+.sv p{margin:0;font-size:13px;color:#a9adbd}.sv b{display:block;font-size:34px;color:#ff4f9a;margin-top:4px;font-weight:700}
+</style></head><body>
+<div class="stage" id="stage">
+<div class="band"></div>
+<p class="label">CALCULATOR</p>
+<h1>Your listings, your price</h1>
+<div class="a ins"><label class="f"><span class="l">Rental listings a month<small>New listings at $75 a rental</small></span><input id="n_rent" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="Rental listings a month"></label><label class="f"><span class="l">Relists a month<small>Listings still on the market after their period</small></span><input id="n_rl" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="Relists a month"></label><label class="f tm"><span class="l">Competitor, a month<small>What you spend now on listings, excl GST</small></span><input id="bill" type="number" min="0" step="1" inputmode="numeric" placeholder="$0" aria-label="Competitor spend a month"></label><p class="hint">Relists are charged at $35 each. The $50 business account is included.</p></div>
+<div class="a out"><div class="fl"><p class="tag">FLIPP</p><p class="v" id="fl">$0</p><p class="s" id="fls">a month, fully branded</p></div><hr><div class="cp"><p class="tag">COMPETITOR</p><p class="v" id="cp">$0</p><p class="s">a month, what you spend now</p></div><div class="bars"><div class="bar"><span>Competitor</span><i id="bc" style="background:#ec1174"></i></div><div class="bar"><span>Flipp</span><i id="bf" style="background:#0074fd"></i></div></div><div class="sv"><p id="smk">You save a month<b id="sm">$0</b></p><p id="syk">You save a year<b id="sy">$0</b></p></div></div>
+</div>
+<script>
+const st=document.getElementById("stage");
+function fit(){const z=Math.min(innerWidth/1440,innerHeight/810);st.style.transform=`scale(${z})`;st.style.left=Math.max(0,(innerWidth-1440*z)/2)+"px";st.style.top=Math.max(0,(innerHeight-810*z)/2)+"px"}
+addEventListener("resize",fit);fit();
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(parent!==window)parent.postMessage({flippKey:e.key},"*")});
+</script>
+<script>{const K=k=>"flipp-rentals-"+k;const rd=k=>{try{const v=+localStorage.getItem(K(k));return v>0?v:0}catch(e){return 0}};const wr=(k,v)=>{try{v>0?localStorage.setItem(K(k),v):localStorage.removeItem(K(k))}catch(e){}};const f=n=>Math.round(n).toLocaleString("en-NZ"),m=n=>"$"+f(n);const P=[{"id": "rent", "p": 75, "rl": 35}];const $=i=>document.getElementById(i),ids=[...P.map(p=>"n_"+p.id),"n_rl","bill"];ids.forEach(i=>{$(i).value=rd(i)||""});function r(){const v=i=>Math.max(0,Math.round(+$(i).value||0));let fl=0,n=0;P.forEach(p=>{fl+=v("n_"+p.id)*p.p;n+=v("n_"+p.id)});const rl=v("n_rl"),rlp=P.length>1?(P.reduce((a,p)=>a+p.rl*v("n_"+p.id),0)/(n||1)):P[0].rl;fl+=rl*rlp;if(n||rl)fl+=50;const bill=v("bill");$("fl").textContent=m(fl);$("fls").textContent=(n||rl)?`a month: ${f(n)} new listing${n===1?"":"s"}, ${f(rl)} relist${rl===1?"":"s"}, $50 account`:"a month, fully branded";$("cp").textContent=m(bill);const mx=Math.max(fl,bill,1);$("bc").style.width=Math.round(bill/mx*400)+"px";$("bf").style.width=Math.round(fl/mx*400)+"px";const s=bill-fl;$("smk").firstChild.textContent=s>=0?"You save a month":"Flipp costs more, a month";$("syk").firstChild.textContent=s>=0?"You save a year":"Flipp costs more, a year";$("sm").textContent=m(Math.abs(s));$("sy").textContent=m(Math.abs(s)*12);ids.forEach(i=>wr(i,v(i)));wr("flipp",Math.round(fl))}ids.forEach(i=>$(i).addEventListener("input",r));r();setInterval(()=>{let ch=0;ids.forEach(i=>{const x=rd(i);if(x!==(+$(i).value||0)&&document.activeElement!==$(i)){$(i).value=x||"";ch=1}});if(ch)r()},700);}</script>
+</body></html>
